@@ -41,6 +41,8 @@ const education: Entry[] = [
 ];
 
 const awards: Entry[] = [
+  { title: "3rd place, AI Tools that Earn", place: "Apify, Bengaluru", when: "Nov 2026" },
+  { title: "Joint 4th (top 5 PRs), Talk-N-Ops AI Buildathon", place: "Nasiko Labs × Paytm, team of 2", when: "Nov 2026" },
   { title: "2nd place, UI/UX Design Competition", place: "Revelations", when: "2026" },
   {
     title: "3rd place, Coding and Debugging Competition",

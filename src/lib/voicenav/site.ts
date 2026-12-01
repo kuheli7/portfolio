@@ -62,6 +62,7 @@ export const SECTION_ORDER = ["work", "more", "design", "fun", "about", "contact
 const CASE_STUDIES: [RegExp, string, string][] = [
   [/^(cost ?lens|costless)$/, "costlens", "CostLens"],
   [/^(voice ?nav|voice navigation|voicenet)$/, "voicenav", "VoiceNav"],
+  [/^((app )?review battle ?card|battle ?card|app review( analysis)?)$/, "app-review-battlecard", "App Review Battlecard"],
   [/^(credit ?lens|credit less)$/, "creditlens", "CreditLens"],
   [/^(policy ?tree( editor)?|tree editor)$/, "policy-tree-editor", "Policy Tree Editor"],
 ];
@@ -339,6 +340,7 @@ export const CANON = [
   "next section",
   "open CostLens",
   "open VoiceNav",
+  "open App Review Battlecard",
   "open CreditLens",
   "open Policy Tree Editor",
   "show me the work",
@@ -356,6 +358,9 @@ export const CANON = [
   "open GitHub",
   "open LinkedIn",
   "help",
+  "open Sketch-to-Play",
+  "open Model Switch Verdict",
+  "open Durable Job Queue",
   "open MindCare",
   "open Sales Pulse",
   "open HubSpot Deals ETL",
