@@ -18,7 +18,11 @@ export type CaseStudy = {
   stack: string[];
   code: string;
   live?: string;
+  // Text for the live link when it isn't a demo (for example a store page)
+  liveLabel?: string;
   liveNote?: string;
+  // A free Render service to wake when the homepage opens, so the demo is warm by the time it is clicked
+  warm?: string;
   media: Media;
   problem: string;
   approach: { title: string; body: string }[];
@@ -35,7 +39,9 @@ export type SmallProject = {
   code: string;
   live?: string;
   liveNote?: string;
-  media?: Extract<Media, { kind: "video" }>;
+  // A free Render service to wake when the homepage opens, so the demo is warm by the time it is clicked
+  warm?: string;
+  media?: Extract<Media, { kind: "video" } | { kind: "image" }>;
 };
 
 export type DesignSite = {
@@ -114,6 +120,67 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "app-review-battlecard",
+    name: "App Review Battlecard",
+    kind: "Data and AI · Apify Actor",
+    period: "Nov 2026",
+    tagline: "Where are your rivals’ users angry this week, and where are yours?",
+    summary:
+      "Give it your app and up to 3 rivals. It reads their latest Google Play or App Store reviews, sorts every recent 1–2★ review into a complaint theme and returns one battlecard: opportunities, threats, what to fix first and real quotes. Code computes every number; the AI only labels reviews and writes short lines that are checked before use. It placed 3rd at Apify’s AI Tools that Earn hackathon in Bengaluru.",
+    stats: [
+      { value: "~15 s", label: "from app names to a finished battlecard" },
+      { value: "$0.49", label: "per battlecard on the Apify Store, not charged if a run fails" },
+      { value: "73–90%", label: "agreement when a second AI pass re-labels a sample" },
+    ],
+    stack: ["TypeScript", "Node.js", "Apify SDK", "Crawlee", "OpenRouter", "Vitest"],
+    code: "https://github.com/kuheli7/app-review-battlecard",
+    live: "https://apify.com/kuheli7/app-review-battlecard",
+    liveLabel: "On Apify Store",
+    media: {
+      kind: "image",
+      src: "/media/battlecard-report.webp",
+      width: 1200,
+      height: 745,
+      alt: "Battlecard report for Swiggy vs Zomato on Google Play India: the share of recent reviews that are 1–2★ for each app, their star mix, average ratings and reply rates",
+    },
+    problem:
+      "Star averages say little, because in-app prompts push happy users to rate. Swiggy and Zomato both sit near 4.5★ on Google Play, yet a third of Swiggy’s latest reviews are 1–2★. A product-marketing or ops team wants to know what people complain about, how that compares with rivals, and which complaints are theirs alone.",
+    approach: [
+      {
+        title: "Compare complaints, not stars",
+        body: "Each recent 1–2★ review goes into one of 8 themes: bugs, payments, delivery, quality, pricing, support, UX and account. A theme’s share is taken of the app’s own specific complaints, and vague “worst app” reviews are left out, so an app with many angry one-liners doesn’t create fake gaps.",
+      },
+      {
+        title: "Code writes the numbers",
+        body: "Counts, shares, gaps, reply rates, switching signals and the one-line verdict are all computed in code. A gap needs at least 3 points and 2 reviews to count, and each gets a high, medium or low confidence from a two-proportion test.",
+      },
+      {
+        title: "AI lines are checked",
+        body: "The AI labels reviews and writes short headlines and marketing lines. A line with a number, a claim the data can’t back (“fastest”, “guaranteed”) or too many words is replaced by a plain template, and the report counts how many were replaced.",
+      },
+      {
+        title: "A second pass checks the labels",
+        body: "Another AI pass re-labels a sample of reviews, and the agreement rate is printed in the report, so a reader can see how far to trust the themes.",
+      },
+      {
+        title: "Built to sell",
+        body: "It is an Actor on the Apify Store, priced per battlecard. A name is enough to find an app, the output is JSON plus a shareable HTML and Markdown report, and a failed run saves no battlecard, so nobody pays for it.",
+      },
+    ],
+    results: [
+      "A run takes about 15 seconds. Test runs on the Apify platform finished in 10 to 13 seconds.",
+      "11 platform runs covered food delivery, ride-hailing, UPI payments, shopping, a US app pair and the App Store, and the results are saved in the repo.",
+      "In a Swiggy vs Zomato run, 39.5% of Swiggy’s specific complaints were about delivery against 23.1% of Zomato’s, and 7 of Swiggy’s 161 recent 1–2★ reviews named Zomato, against 3 of Zomato’s 121 naming Swiggy.",
+      "57 unit tests, run with Vitest.",
+    ],
+    limits: [
+      "The two labelling passes agreed on 73–90% of reviews on Google Play, but only 56% on a small 16-review App Store sample, so App Store themes are less reliable.",
+      "It reads up to 500 recent reviews per app. A small app can have too few complaints for a confident gap, and confidence is always low under 15.",
+      "Google Play reviews are read in English only, so complaints in Hindi or other languages are missed.",
+      "Headlines and marketing lines are written by an AI and checked by rules, not by a person, so they need a read before going into a campaign.",
+    ],
+  },
+  {
     slug: "voicenav",
     name: "VoiceNav",
     kind: "Accessibility · Browser extension + local AI",
@@ -183,6 +250,7 @@ export const caseStudies: CaseStudy[] = [
     code: "https://github.com/kuheli7/credit-risk-platform",
     live: "https://creditlens-credit-risk-platform.onrender.com/?page=scoring",
     liveNote: RENDER_NOTE,
+    warm: "https://creditlens-credit-risk-platform.onrender.com/",
     media: {
       kind: "video",
       src: "/media/creditlens.mp4",
@@ -277,7 +345,49 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// Cards with media span a full row, so the order keeps every row of three full
 export const smallProjects: SmallProject[] = [
+  {
+    name: "Sketch-to-Play",
+    kind: "Hackathon build · Gemini 4 Sprints",
+    summary:
+      "Draw a game level on paper, snap a photo and play it in the browser. Gemini reads the sketch into a grid, a solver checks that the level can be finished, and you can fix tiles before you play. A typed or spoken idea works too.",
+    stack: ["Node.js", "Express", "Gemini API", "Canvas", "Three.js", "Cloud Run"],
+    code: "https://github.com/kuheli7/sketch-to-play",
+    live: "https://sketch-to-play-1097141934092.asia-south1.run.app",
+    liveNote: "It runs on hackathon cloud credits, so the live link may go offline.",
+    media: {
+      kind: "image",
+      src: "/media/sketch-to-play.webp",
+      width: 960,
+      height: 752,
+      alt: "Sketch-to-Play home screen: draw, camera and gallery inputs, a box to describe a game, and playable worlds such as Drift Racer, Platformer and Brick Breaker",
+    },
+  },
+  {
+    name: "Model Switch Verdict",
+    kind: "Open source · Team of 2",
+    summary:
+      "A pull request to Nasiko, built with Saurabh for the Talk-N-Ops buildathon, where it placed joint 4th. A new eval command answers “is the cheaper model safe to switch to?” with SAFE, NOT SAFE or NOT ENOUGH DATA from a 95% range on paired results, and its exit code can block a bad switch in CI. In the maintainers’ review.",
+    stack: ["Rust", "Statistics", "CI"],
+    code: "https://github.com/Nasiko-Labs/nasiko/pull/379",
+  },
+  {
+    name: "Durable Job Queue",
+    kind: "Backend · Reliability",
+    summary:
+      "A job queue on Postgres alone. Workers hold leases kept alive by heartbeats, a fencing token stops a crashed worker’s late result from overwriting a newer one, failed jobs retry with backoff, and an idempotency key never creates the same job twice. Chaos and soak tests kill workers mid-job and compare with what the downstream API really received.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker"],
+    code: "https://github.com/kuheli7/durable-job-queue",
+  },
+  {
+    name: "HubSpot Deals ETL",
+    kind: "Backend · Data pipeline",
+    summary:
+      "A Flask-RESTX service that pulls HubSpot CRM deals into PostgreSQL with dlt. Scans checkpoint as they go, so they can pause, resume and recover after a crash without skipping data. Tokens are encrypted at rest, and a rate limiter stays inside HubSpot’s limits. Tested against a HubSpot API mock with fault injection.",
+    stack: ["Python", "Flask-RESTX", "dlt", "PostgreSQL", "Docker"],
+    code: "https://github.com/kuheli7/hubspot-deals-etl",
+  },
   {
     name: "MindCare",
     kind: "Team project · Full stack",
@@ -305,14 +415,6 @@ export const smallProjects: SmallProject[] = [
     live: "https://sales-pulse-dash-board.vercel.app/dashboard",
   },
   {
-    name: "HubSpot Deals ETL",
-    kind: "Backend · Data pipeline",
-    summary:
-      "A Flask-RESTX service that pulls HubSpot CRM deals into PostgreSQL with dlt. Scans checkpoint as they go, so they can pause, resume and recover after a crash without skipping data. Tokens are encrypted at rest, and a rate limiter stays inside HubSpot’s limits. Tested against a HubSpot API mock with fault injection.",
-    stack: ["Python", "Flask-RESTX", "dlt", "PostgreSQL", "Docker"],
-    code: "https://github.com/kuheli7/hubspot-deals-etl",
-  },
-  {
     name: "Highway Delite",
     kind: "Full stack · Travel booking",
     summary:
@@ -321,6 +423,7 @@ export const smallProjects: SmallProject[] = [
     code: "https://github.com/kuheli7/travel-booking-app",
     live: "https://travel-booking-app-1-qe62.onrender.com",
     liveNote: RENDER_NOTE,
+    warm: "https://travel-booking-app-1-qe62.onrender.com/",
   },
   {
     name: "DSA Revision Tracker",
@@ -330,6 +433,7 @@ export const smallProjects: SmallProject[] = [
     code: "https://github.com/kuheli7/DSA-Revision-Tracker",
     live: "https://dsa-revision-tracker-gamma.vercel.app",
     liveNote: "The backend is on a free Render instance, so the first request can take about 30 seconds.",
+    warm: "https://dsa-revision-tracker-8j5l.onrender.com/",
   },
 ];
 
@@ -362,6 +466,8 @@ export const designSites: DesignSite[] = [
     scroll: "/media/brew-scroll.webp",
   },
 ];
+
+export const warmUrls = [...caseStudies, ...smallProjects].flatMap((project) => (project.warm ? [project.warm] : []));
 
 export function getCaseStudy(slug: string) {
   return caseStudies.find((project) => project.slug === slug);

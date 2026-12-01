@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <CodeLink href={project.code} name={project.name} />
-          {project.live && <LiveLink href={project.live} name={project.name} />}
+          {project.live && <LiveLink href={project.live} name={project.name} label={project.liveLabel} />}
         </div>
         {project.liveNote && <p className="mt-2 text-xs text-muted">{project.liveNote}</p>}
       </header>
