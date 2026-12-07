@@ -7,12 +7,14 @@ my hackathon project, keeps watch in the corner.
 
 ## What's on it
 
-- **Featured work:** CostLens, VoiceNav, CreditLens and Policy Tree Editor, each with its own case-study page
-  (problem, approach, results and limits).
-- **More projects:** MindCare, Sales Pulse, HubSpot Deals ETL, Highway Delite and DSA Revision Tracker.
+- **Featured work:** CostLens, App Review Battlecard, VoiceNav, CreditLens and Policy Tree Editor, each with its
+  own case-study page (problem, approach, results and limits).
+- **More projects:** SecondEar, Model Switch Verdict, Sketch-to-Play, HubSpot Deals ETL, Terac Studio Merch,
+  Sales Pulse, Highway Delite, DSA Revision Tracker and MindCare.
 - **Design work:** three mobile-first sites for small food businesses (Gulab & Co., Sip & Sage, Brew & Bounce).
 - **Just for fun:** Lumi's Night Shift.
-- About, education, awards, and contact links.
+- About, education, awards (including hackathon placements), and contact links.
+- **Voice demo:** try VoiceNav on the site itself, for example “open battlecard” or “next project”.
 
 ## Built with
 

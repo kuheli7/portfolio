@@ -38,6 +38,8 @@ export type SmallProject = {
   stack: string[];
   code: string;
   live?: string;
+  // Text for the live link when it isn't the app itself (for example a demo video)
+  liveLabel?: string;
   liveNote?: string;
   // A free Render service to wake when the homepage opens, so the demo is warm by the time it is clicked
   warm?: string;
@@ -348,20 +350,19 @@ export const caseStudies: CaseStudy[] = [
 // Cards with media span a full row, so the order keeps every row of three full
 export const smallProjects: SmallProject[] = [
   {
-    name: "Sketch-to-Play",
-    kind: "Hackathon build · Gemini 4 Sprints",
+    name: "SecondEar",
+    kind: "Hackathon build · PromptWars × Quad",
     summary:
-      "Draw a game level on paper, snap a photo and play it in the browser. Gemini reads the sketch into a grid, a solver checks that the level can be finished, and you can fix tiles before you play. A typed or spoken idea works too.",
-    stack: ["Node.js", "Express", "Gemini API", "Canvas", "Three.js", "Cloud Run"],
-    code: "https://github.com/kuheli7/sketch-to-play",
-    live: "https://sketch-to-play-1097141934092.asia-south1.run.app",
-    liveNote: "It runs on hackathon cloud credits, so the live link may go offline.",
+      "A calm second opinion for someone a scammer is pushing right now. Paste the message, share a screenshot or voice note, or let it listen to a call on speaker: it gives a plain verdict, the words to end the call and what the scammer will ask for next. Offline rules answer first and set a safety floor, so a tricked model can never call an OTP request safe. It works in English and five Indian languages.",
+    stack: ["Node.js", "Express", "Gemini API", "PWA", "Playwright"],
+    code: "https://github.com/kuheli7/secondear",
+    live: "https://secondear-app.vercel.app",
     media: {
       kind: "image",
-      src: "/media/sketch-to-play.webp",
-      width: 960,
-      height: 752,
-      alt: "Sketch-to-Play home screen: draw, camera and gallery inputs, a box to describe a game, and playable worlds such as Drift Racer, Platformer and Brick Breaker",
+      src: "/media/secondear.webp",
+      width: 1200,
+      height: 750,
+      alt: "SecondEar home page: “Is this a scam?”, buttons to listen to a call or paste a message, a language switcher for six languages and a Call 1930 button",
     },
   },
   {
@@ -373,12 +374,15 @@ export const smallProjects: SmallProject[] = [
     code: "https://github.com/Nasiko-Labs/nasiko/pull/379",
   },
   {
-    name: "Durable Job Queue",
-    kind: "Backend · Reliability",
+    name: "Sketch-to-Play",
+    kind: "Hackathon build · Gemini 4 Sprints",
     summary:
-      "A job queue on Postgres alone. Workers hold leases kept alive by heartbeats, a fencing token stops a crashed worker’s late result from overwriting a newer one, failed jobs retry with backoff, and an idempotency key never creates the same job twice. Chaos and soak tests kill workers mid-job and compare with what the downstream API really received.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker"],
-    code: "https://github.com/kuheli7/durable-job-queue",
+      "Draw a game level on paper, snap a photo and play it in the browser. Gemini reads the sketch into a grid, a solver checks that the level can be finished, and you can fix tiles before you play. A typed or spoken idea works too.",
+    stack: ["Node.js", "Express", "Gemini API", "Canvas", "Three.js"],
+    code: "https://github.com/kuheli7/sketch-to-play",
+    live: "https://drive.google.com/drive/folders/1p_ofTq21ihtRLtgmB4t3vLVX9TkrpCPk",
+    liveLabel: "Demo video",
+    liveNote: "The live app ran on hackathon cloud credits and is offline now.",
   },
   {
     name: "HubSpot Deals ETL",
@@ -389,20 +393,19 @@ export const smallProjects: SmallProject[] = [
     code: "https://github.com/kuheli7/hubspot-deals-etl",
   },
   {
-    name: "MindCare",
-    kind: "Team project · Full stack",
+    name: "Terac Studio Merch",
+    kind: "Hackathon build · Apparel track",
     summary:
-      "A mental well-being platform for students, with assessments for stress, anxiety, depression, burnout and sleep, and separate student and admin views. I worked on the assessment flows, JWT authentication with bcrypt-hashed passwords, and the REST APIs.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
-    code: "https://github.com/kuheli7/MindCare",
-    live: "https://mindcaree.netlify.app/",
+      "A campaign-style merch shop for a design studio: a campaign film that grows to full screen as you scroll, 63 pieces in five sections, close-up hotspots on the hero hoodie, and a design notes page with spec sheets. Plain HTML, CSS and JavaScript on the studio’s brand kit. Product photos are AI-generated concept renders, and checkout only sends an order request.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    code: "https://github.com/kuheli7/terac-studio-merch",
+    live: "https://terac-studio-merch.vercel.app",
     media: {
-      kind: "video",
-      src: "/media/mindcare.mp4",
-      poster: "/media/mindcare-poster.webp",
-      width: 800,
-      height: 500,
-      label: "MindCare demo: the home page and the list of assessments for stress, anxiety, depression, burnout and sleep",
+      kind: "image",
+      src: "/media/terac-merch.webp",
+      width: 1200,
+      height: 750,
+      alt: "Terac Studio product page for the Studio Hoodie: a cream hoodie with the embroidered Terac Studios mark, price, sizes and an Add to cart button",
     },
   },
   {
@@ -434,6 +437,23 @@ export const smallProjects: SmallProject[] = [
     live: "https://dsa-revision-tracker-gamma.vercel.app",
     liveNote: "The backend is on a free Render instance, so the first request can take about 30 seconds.",
     warm: "https://dsa-revision-tracker-8j5l.onrender.com/",
+  },
+  {
+    name: "MindCare",
+    kind: "Team project · Full stack",
+    summary:
+      "A mental well-being platform for students, with assessments for stress, anxiety, depression, burnout and sleep, and separate student and admin views. I worked on the assessment flows, JWT authentication with bcrypt-hashed passwords, and the REST APIs.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    code: "https://github.com/kuheli7/MindCare",
+    live: "https://mindcaree.netlify.app/",
+    media: {
+      kind: "video",
+      src: "/media/mindcare.mp4",
+      poster: "/media/mindcare-poster.webp",
+      width: 800,
+      height: 500,
+      label: "MindCare demo: the home page and the list of assessments for stress, anxiety, depression, burnout and sleep",
+    },
   },
 ];
 

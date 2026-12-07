@@ -51,7 +51,7 @@ function ProjectCard({ project }: { project: SmallProject }) {
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           <CodeLink href={project.code} name={project.name} />
-          {project.live && <LiveLink href={project.live} name={project.name} label="Live" />}
+          {project.live && <LiveLink href={project.live} name={project.name} label={project.liveLabel ?? "Live"} />}
         </div>
         {project.liveNote && <p className="mt-2 text-xs text-muted">{project.liveNote}</p>}
       </div>
