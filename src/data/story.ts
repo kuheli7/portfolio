@@ -46,10 +46,11 @@ export const storyPages: StoryPage[] = [
     title: "Building real things",
     body: [
       "Since then I’ve been building things that have to be right, not just look right.",
-      "Along the way I won 2nd place in the UI/UX Design Competition at Revelations and 3rd in the Coding and Debugging Competition at SHELLS 2026. Since October 2026 I’ve also been a Back End Developer Intern at Springer Capital.",
+      "Along the way I won 2nd place in the UI/UX Design Competition at Revelations and 3rd in the Coding and Debugging Competition at SHELLS 2026. In November I placed 3rd at Apify’s AI Tools that Earn and joint 4th at the Talk-N-Ops AI Buildathon. Since October 2026 I’ve also been a Back End Developer Intern at Springer Capital.",
     ],
     links: [
       { label: "CostLens", href: "/projects/costlens", note: "explains an AWS bill down to the cent, on synthetic billing data" },
+      { label: "App Review Battlecard", href: "/projects/app-review-battlecard", note: "compares what users complain about in rival apps" },
       { label: "VoiceNav", href: "/projects/voicenav", note: "browse the web by voice, fully local on your own computer" },
       { label: "CreditLens", href: "/projects/creditlens", note: "a credit score that shows its reasons" },
       { label: "Policy Tree Editor", href: "/projects/policy-tree-editor", note: "compliance rules as a drag-and-drop tree" },

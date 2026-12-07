@@ -11,7 +11,7 @@ export function FeaturedWork() {
   return (
     <section aria-labelledby="work-title" id="work" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-6">
       <SectionHeading id="work-title" eyebrow="Selected work" title="Things I’ve built recently">
-        Four projects I can talk about for an hour each. Every number below comes with how it was measured, including
+        Five projects I can talk about for an hour each. Every number below comes with how it was measured, including
         the parts that aren’t finished yet.
       </SectionHeading>
       <div className="grid gap-10">
@@ -82,7 +82,7 @@ function FeaturedCard({ project, flip }: { project: CaseStudy; flip: boolean }) 
             Read the case study <ArrowRightIcon />
           </Link>
           <CodeLink href={project.code} name={project.name} />
-          {project.live && <LiveLink href={project.live} name={project.name} />}
+          {project.live && <LiveLink href={project.live} name={project.name} label={project.liveLabel} />}
           {project.slug === "voicenav" && (
             <VoiceDemoButton className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent">
               <MicIcon /> Try it on this site
