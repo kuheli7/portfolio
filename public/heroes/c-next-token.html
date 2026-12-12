@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero C · Next token · Kuheli Begum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #f3f1ec; --dim: #7b7a76; --chip: #a9d4ff; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #000; color: var(--ink); font-family: Geist, system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  .ui { position: relative; z-index: 2; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px clamp(20px, 4vw, 56px); }
+  header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+  header nav { display: flex; gap: 28px; color: var(--dim); }
+  header nav a { color: inherit; text-decoration: none; }
+  header nav a:hover { color: var(--ink); }
+  .stage { align-self: center; max-width: 1100px; }
+  .model { font: 12px "Geist Mono", monospace; color: var(--dim); margin-bottom: 28px; display: flex; gap: 18px; }
+  .model b { font-weight: 500; color: var(--ink); }
+  .out { font-family: "Instrument Serif", serif; font-weight: 400; font-size: clamp(48px, 8.2vw, 128px); line-height: 1; letter-spacing: -0.02em; }
+  .out .l2 { display: block; color: #c9c6be; }
+  .out em { font-style: italic; color: var(--ink); }
+  .tok { display: inline-block; white-space: pre; animation: land .5s cubic-bezier(.2,1,.3,1) both; }
+  @keyframes land { from { opacity: 0; filter: blur(8px); transform: translateY(.12em); } to { opacity: 1; filter: none; transform: none; } }
+  .cursor { display: inline-block; width: .06em; height: .8em; background: var(--chip); margin-left: .04em; vertical-align: -0.05em; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cands { position: absolute; font: 13px "Geist Mono", monospace; display: grid; gap: 4px; min-width: 210px; padding: 10px; border-radius: 12px; background: rgba(20,20,22,.82); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); transition: opacity .25s; z-index: 3; }
+  .cand { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 7px; color: var(--dim); position: relative; overflow: hidden; }
+  .cand i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(169,212,255,.12); }
+  .cand span { position: relative; white-space: pre; }
+  .cand .p { text-align: right; }
+  .cand.pick { color: #000; background: var(--chip); }
+  .cand.pick i { display: none; }
+  .bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; }
+  .done .bottom { opacity: 1; transform: none; }
+  .bottom p { font-size: 15px; color: var(--dim); max-width: 46ch; line-height: 1.6; }
+  .actions { display: flex; gap: 12px; flex: none; }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 500 15px Geist, sans-serif; text-decoration: none; color: #000; background: var(--ink); border: 1px solid var(--ink); transition: transform .2s, box-shadow .3s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 36px -10px var(--chip); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: rgba(243,241,236,.28); }
+  .regen { background: none; border: 0; color: var(--dim); font: 12px "Geist Mono", monospace; cursor: pointer; min-height: 44px; }
+  .regen:hover { color: var(--ink); }
+  @media (max-width: 700px) { .bottom { flex-direction: column; align-items: stretch; } .actions { flex-wrap: wrap; } .actions .btn { flex: 1; justify-content: center; } .regen { order: 3; width: 100%; text-align: left; } .model span:nth-child(3) { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="ui" id="ui">
+  <header>
+    <strong style="font-weight:500">Kuheli Begum</strong>
+    <nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav>
+  </header>
+  <div class="stage">
+    <p class="model" aria-hidden="true"><span><b>kuheli-1</b> · generating</span><span>temperature 0.7</span><span id="count">0 tokens</span></p>
+    <h1 class="out" id="out" aria-label="hi, I'm Kuheli. I'm into AI and code."></h1>
+  </div>
+  <div class="bottom">
+    <p>I build full-stack apps and AI tools that check their own work. MCA student at CHRIST University, Bengaluru.</p>
+    <div class="actions">
+      <button class="regen" id="regen" type="button">↻ regenerate</button>
+      <a class="btn" href="#">See my work</a>
+      <a class="btn btn--ghost" href="#">Get in touch</a>
+    </div>
+  </div>
+</div>
+<div class="cands" id="cands" style="opacity:0" aria-hidden="true"></div>
+<script>
+// ── The background: lights rush past (we're flying in), then settle into a slow "embedding space"
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, dpr, t0, last = 0, mx = 0, my = 0;
+const N = 420, P = [];
+function size() { dpr = Math.min(devicePixelRatio || 1, 1.75); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+addEventListener('resize', size); size();
+addEventListener('pointermove', (e) => { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; });
+for (let i = 0; i < N; i++) P.push({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random() * 1 + 0.05, tw: Math.random() * 6.28 });
+
+function frame(now) {
+  if (!t0) t0 = now;
+  const ms = now - t0, dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+  const warp = reduce ? 0 : ms < 1800 ? 1.6 * (1 - Math.pow(ms / 1800, 2)) + 0.02 : 0.02;
+  ctx.fillStyle = warp > 0.3 ? 'rgba(0,0,0,0.35)' : '#000'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2 + mx * -30, cy = H / 2 + my * -30, f = Math.min(W, H) * 0.5;
+  const pts = [];
+  for (const p of P) {
+    const pz = p.z;
+    p.z -= warp * dt;
+    if (p.z <= 0.02) { p.z = 1.05; p.x = (Math.random() - 0.5) * 2; p.y = (Math.random() - 0.5) * 2; }
+    const sx = cx + (p.x / p.z) * f, sy = cy + (p.y / p.z) * f;
+    const px = cx + (p.x / pz) * f, py = cy + (p.y / pz) * f;
+    const a = Math.min(1, (1.05 - p.z) * 1.3) * (0.55 + 0.45 * Math.sin(now / 900 + p.tw));
+    if (warp > 0.3) {
+      ctx.strokeStyle = `rgba(214,232,255,${a})`; ctx.lineWidth = Math.max(0.6, 1.6 / p.z * 0.4);
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(sx, sy); ctx.stroke();
+    } else {
+      const r = Math.max(0.5, 1.4 / p.z * 0.35);
+      ctx.fillStyle = `rgba(214,232,255,${a * 0.7})`;
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill();
+      if (p.z < 0.6) pts.push([sx, sy]);
+    }
+  }
+  // faint links between near neighbours: a hint of attention, not a diagram
+  if (warp <= 0.3) {
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d < 90) { ctx.strokeStyle = `rgba(169,212,255,${0.12 * (1 - d / 90)})`; ctx.beginPath(); ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(pts[j][0], pts[j][1]); ctx.stroke(); }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ── The greeting, one token at a time, with the runners-up shown before each pick
+const STEPS = [
+  { t: 'hi', c: [['hi', .62], ['hello', .27], ['hey', .08]] },
+  { t: ',', c: [[',', .71], ['!', .22], [' there', .05]] },
+  { t: ' I’m', c: [[' I’m', .83], [' this', .09], [' welcome', .05]] },
+  { t: ' Kuheli', em: true, c: [[' Kuheli', .97], [' a', .02], [' typing', .01]] },
+  { t: '.', c: [['.', .91], ['!', .07], [' :)', .02]] },
+  { br: true, t: 'I’m', c: [['I’m', .78], ['I', .15], ['Welcome', .04]] },
+  { t: ' into', c: [[' into', .64], [' learning', .21], [' mostly', .06]] },
+  { t: ' AI', c: [[' AI', .58], [' code', .31], [' mangoes', .04]] },
+  { t: ' and', c: [[' and', .86], [',', .10], [' &', .03]] },
+  { t: ' code', c: [[' code', .88], [' clouds', .05], [' coffee', .04]] },
+  { t: '.', c: [['.', .94], ['!', .05], ['…', .01]] },
+];
+const out = document.getElementById('out'), cands = document.getElementById('cands'), count = document.getElementById('count');
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let run = 0;
+
+async function generate() {
+  const me = ++run;
+  out.innerHTML = '<span class="cursor"></span>'; document.getElementById('ui').classList.remove('done');
+  let line = out, n = 0;
+  if (!reduce) await wait(1900);
+  for (const s of STEPS) {
+    if (me !== run) return;
+    if (s.br) { line = document.createElement('span'); line.className = 'l2'; out.insertBefore(line, out.querySelector('.cursor')); line.after(out.querySelector('.cursor')); line.appendChild(out.querySelector('.cursor')); }
+    const cur = out.querySelector('.cursor');
+    if (!reduce) {
+      showCands(s.c, cur);
+      await wait(420);
+      cands.children[0].classList.add('pick');
+      await wait(260);
+      cands.style.opacity = 0;
+    }
+    const el = document.createElement(s.em ? 'em' : 'span');
+    el.className = 'tok'; el.textContent = s.t;
+    cur.before(el);
+    count.textContent = `${++n} tokens`;
+    if (!reduce) await wait(90);
+  }
+  document.querySelector('.model span').innerHTML = '<b>kuheli-1</b> · done';
+  document.getElementById('ui').classList.add('done');
+}
+function showCands(list, anchor) {
+  cands.innerHTML = list.map(([t, p]) => `<div class="cand"><i style="width:${p * 100}%"></i><span>${t.replace(/ /g, '·')}</span><span class="p">${p.toFixed(2)}</span></div>`).join('');
+  const r = anchor.getBoundingClientRect();
+  const left = Math.min(r.left, innerWidth - 230), top = r.bottom + 14;
+  cands.style.left = left + 'px'; cands.style.top = top + 'px'; cands.style.opacity = 1;
+}
+document.getElementById('regen').onclick = () => { document.querySelector('.model span').innerHTML = '<b>kuheli-1</b> · generating'; generate(); };
+document.fonts.ready.then(generate);
+</script>
+</body>
+</html>

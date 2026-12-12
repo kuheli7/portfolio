@@ -1,88 +1,64 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Fredoka, Nunito } from "next/font/google";
-import { EasterEggs } from "@/components/EasterEggs";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Bricolage_Grotesque, Instrument_Sans, Nothing_You_Could_Do } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
-import { VoiceDemo } from "@/components/VoiceDemo";
 import "./globals.css";
 
-const fredoka = Fredoka({
-  variable: "--font-fredoka",
+// Display face: condensed, with ink traps at large sizes
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
+  axes: ["opsz", "wdth"],
 });
 
-const nunito = Nunito({
-  variable: "--font-nunito",
+// Text face, with tabular figures for the ledgers
+const text = Instrument_Sans({
+  variable: "--font-text",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-// Handwriting, only for the little pen notes
-const caveat = Caveat({
-  variable: "--font-caveat",
+// Pen notes only
+const pen = Nothing_You_Could_Do({
+  variable: "--font-pen",
   subsets: ["latin"],
+  weight: "400",
 });
 
-// Social preview images need absolute URLs. Vercel sets the production domain; locally it's the dev server.
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+  : "http://localhost:3400";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Kuheli Begum · Software developer",
+    default: "Kuheli Begum · Full-stack developer",
     template: "%s · Kuheli Begum",
   },
   description:
-    "Kuheli Begum is an MCA student at CHRIST University, Bengaluru, building full-stack, cloud and AI projects: CostLens, VoiceNav, CreditLens and more.",
-  openGraph: {
-    type: "website",
-    siteName: "Kuheli Begum",
-    locale: "en_IN",
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
+    "Kuheli Begum is a full-stack and backend developer in Bengaluru, studying for an MCA at CHRIST University after an M.A. in Economics. CostLens, VoiceNav, App Review Battlecard and more.",
+  openGraph: { type: "website", siteName: "Kuheli Begum", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16122b",
+  themeColor: "#f3f0e8",
 };
 
-// Runs before first paint so a saved light theme doesn't flash dark first.
-const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+// Restores the visitor's fruit before first paint, so the highlighter doesn't flash
+const fruitScript = `try{var f=localStorage.getItem("fruit");if(f==="grape")document.documentElement.dataset.fruit="grape"}catch(e){}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      className={`${fredoka.variable} ${nunito.variable} ${caveat.variable} h-full antialiased`}
-    >
+    <html lang="en" data-fruit="mango" className={`${display.variable} ${text.variable} ${pen.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: fruitScript }} />
       </head>
-      <body className="flex min-h-full flex-col font-sans">
-        <a
-          href="#main"
-          className="sr-only z-50 rounded-full bg-accent-bg px-4 py-2 font-semibold text-accent-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-        >
+      <body>
+        <a className="skip" href="#main">
           Skip to content
         </a>
-        <div className="night" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
         <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
-        <EasterEggs />
-        <VoiceDemo />
+        <main id="main">{children}</main>
       </body>
     </html>
   );

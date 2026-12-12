@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Kuheli Begum</title>
+<meta name="description" content="Everything Kuheli Begum has built: AI tools that check their own work, full-stack apps, frontends and design previews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #fef7ed; --text: #d9d4e6; --dim: #8f8aa6; --line: rgba(201,174,252,.14);
+    --lilac: #c9aefc; --purple: #9d80f0; --blue: #c4e3ff; --pink: #ffcfe6;
+    --card: #0b0a10; --wrap: min(1180px, calc(100vw - 2 * clamp(20px, 4vw, 56px)));
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #000; scroll-behavior: smooth; }
+  body { background: #000; color: var(--text); font: 16px/1.6 Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .grad { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+  /* arriving from the rope: the page fades up out of black */
+  body { animation: arrive .7s ease both; }
+  @keyframes arrive { from { opacity: 0; } }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 28px 0 0; font-size: 14px; }
+  .top a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; text-decoration: none; transition: filter .2s; }
+  .top a:hover { filter: brightness(1.3); }
+  .top svg { width: 16px; height: 16px; fill: currentColor; }
+  .back { color: var(--lilac); }
+  .socials { display: flex; gap: 26px; }
+  .li { color: #9fd0ff; background-image: linear-gradient(90deg, #9fd0ff, #e6f3ff); }
+  .gh { color: #e4dcff; background-image: linear-gradient(90deg, #e4dcff 30%, #ffb3d6); }
+
+  .intro { padding: clamp(64px, 12vh, 128px) 0 40px; }
+  .eyebrow { font: 13px "Geist Mono", monospace; color: var(--dim); letter-spacing: .02em; }
+  h1 { margin-top: 14px; font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: 1; letter-spacing: -0.045em; color: var(--ink); }
+  h1 em { font-style: normal; background-image: linear-gradient(100deg, var(--blue), var(--lilac) 30%, var(--lilac) 70%, var(--pink)); }
+  .lede { margin-top: 22px; max-width: 56ch; font-size: clamp(16px, 1.4vw, 19px); color: var(--text); }
+
+  .filters { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 14px Geist, sans-serif; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .15s; }
+  .chip:hover { border-color: rgba(201,174,252,.45); }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--lilac); border-color: var(--lilac); color: #14101f; }
+  .chip span { font: 12px "Geist Mono", monospace; opacity: .7; margin-left: 6px; }
+
+  section.group { padding: 56px 0 24px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  .group-head h2 { font-weight: 500; font-size: 15px; color: var(--ink); letter-spacing: .01em; }
+  .group-head p { font: 13px "Geist Mono", monospace; color: var(--dim); }
+  .group.empty { display: none; }
+
+  /* case studies: one row each, media and words side by side */
+  .study { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: center; padding: 28px 0 64px; }
+  .study:nth-child(even) .media { order: 2; }
+  .media { position: relative; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); aspect-ratio: 16 / 10; }
+  .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  a.media:hover img, a.media:hover video, .media:hover img, .media:hover video { transform: scale(1.025); }
+  .kind { font: 13px "Geist Mono", monospace; color: var(--dim); }
+  .study h3 { margin-top: 10px; font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); }
+  .tagline { margin-top: 14px; font-size: 18px; line-height: 1.5; color: var(--text); }
+  .stats { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stat b { display: block; font-weight: 500; font-size: 22px; letter-spacing: -0.02em; background-image: linear-gradient(90deg, var(--blue), var(--lilac)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--dim); }
+  .note { margin-top: 18px; font-size: 13px; color: var(--dim); padding-left: 12px; border-left: 2px solid rgba(255,207,230,.5); }
+  .stack { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+  .stack li { font: 12px "Geist Mono", monospace; color: var(--dim); padding: 4px 9px; border-radius: 6px; background: rgba(201,174,252,.07); }
+  .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; font: 500 14px Geist, sans-serif; text-decoration: none; transition: transform .2s, box-shadow .3s, border-color .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn--solid { background: var(--ink); color: #14101f; }
+  .btn--solid:hover { box-shadow: -12px 0 32px -10px var(--blue), 12px 0 32px -10px var(--pink); }
+  .btn--ghost { border: 1px solid rgba(201,174,252,.3); color: var(--ink); }
+  .btn--ghost:hover { border-color: var(--lilac); }
+  .live-note { width: 100%; font-size: 12px; color: var(--dim); }
+
+  /* VoiceNav has no screenshots (they show personal info), so its frame is drawn */
+  .voice { display: grid; place-content: center; gap: 22px; padding: 32px; text-align: center; background: radial-gradient(60% 70% at 50% 45%, rgba(157,128,240,.18), transparent 70%), var(--card); }
+  .voice q { font-size: clamp(20px, 2.4vw, 30px); color: var(--ink); letter-spacing: -0.02em; quotes: "“" "”"; }
+  .wave { display: flex; gap: 5px; justify-content: center; align-items: center; height: 46px; }
+  .wave i { width: 5px; border-radius: 3px; background: linear-gradient(var(--blue), var(--lilac), var(--pink)); animation: wave 1.2s ease-in-out infinite; }
+  @keyframes wave { 0%, 100% { height: 8px; } 50% { height: 42px; } }
+  .pipe { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font: 12px "Geist Mono", monospace; color: var(--dim); }
+  .pipe span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); }
+  .pipe span:last-child { color: var(--lilac); border-color: rgba(201,174,252,.4); }
+
+  /* smaller builds */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--line); background: var(--card); overflow: hidden; transition: transform .25s, border-color .25s; }
+  .card:hover { transform: translateY(-2px); border-color: rgba(201,174,252,.32); }
+  .card .media { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .card-body { display: flex; flex-direction: column; flex: 1; padding: 22px; }
+  .card h3 { margin-top: 8px; font-weight: 500; font-size: 21px; letter-spacing: -0.02em; color: var(--ink); }
+  .card p.sum { margin-top: 10px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .card .stack { margin-top: 16px; }
+  .card .links { margin-top: auto; padding-top: 20px; }
+  .card .btn { min-height: 40px; padding: 0 15px; font-size: 13px; }
+  .card.wide { grid-column: span 2; }
+  .card.wide { flex-direction: row; }
+  .card.wide .media { flex: 1.1; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .card.wide .card-body { flex: 1; }
+  .card.wide .media img { object-position: left top; }
+
+  /* just for fun */
+  .fun { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: center; padding: 36px; border-radius: 20px; border: 1px solid var(--line); background: radial-gradient(70% 90% at 0% 0%, rgba(196,227,255,.06), transparent 60%), radial-gradient(70% 90% at 100% 100%, rgba(255,207,230,.06), transparent 60%), var(--card); }
+  .fun .media { aspect-ratio: 16 / 10; }
+
+  footer.end { padding: 96px 0 56px; }
+  .end h2 { font-weight: 400; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -0.04em; color: var(--ink); }
+  .end h2 em { font-style: normal; background-image: linear-gradient(100deg, var(--blue), var(--lilac) 40%, var(--pink)); }
+  .end .links { margin-top: 28px; }
+  .end small { display: block; margin-top: 64px; font: 12px "Geist Mono", monospace; color: var(--dim); }
+
+  [hidden] { display: none !important; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .study { grid-template-columns: 1fr; padding-bottom: 48px; }
+    .study:nth-child(even) .media { order: 0; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .fun { grid-template-columns: 1fr; padding: 24px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .card.wide { grid-column: auto; flex-direction: column; }
+    .card.wide .media { aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    .stats { grid-template-columns: 1fr; gap: 12px; }
+    .socials { gap: 16px; }
+    .back span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } .wave i { animation: none; height: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="a-into-the-light-pastel.html">← <span>hi, I’m Kuheli</span></a>
+    <nav class="socials" aria-label="Profiles">
+      <a class="li grad" href="https://www.linkedin.com/in/kuheli-begum/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75z"/></svg>LinkedIn</a>
+      <a class="gh grad" href="https://github.com/kuheli7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow" id="count"></p>
+      <h1>Things I’ve <em class="grad">built</em>.</h1>
+      <p class="lede">AI tools that check their own work, full-stack apps, a visual editor, and a few design previews. Code computes the numbers; the AI only gets the parts it can’t get wrong.</p>
+      <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+    </section>
+
+    <section class="group" data-group="studies">
+      <div class="group-head"><h2>Case studies</h2><p>the deep ones</p></div>
+      <div id="studies"></div>
+    </section>
+
+    <section class="group" data-group="builds">
+      <div class="group-head"><h2>More builds</h2><p>hackathons, team work, smaller apps</p></div>
+      <div class="grid" id="builds"></div>
+    </section>
+
+    <section class="group" data-group="design">
+      <div class="group-head"><h2>Design previews</h2><p>fictional shops, built to practise design</p></div>
+      <div class="grid" id="design"></div>
+    </section>
+
+    <section class="group" data-group="fun">
+      <div class="group-head"><h2>Just for fun</h2><p>a small world</p></div>
+      <div id="fun"></div>
+    </section>
+  </main>
+
+  <footer class="end">
+    <h2>Want to build something <em class="grad">together</em>?</h2>
+    <div class="links">
+      <a class="btn btn--solid" href="mailto:kuheli350@gmail.com">Email me</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/kuheli-begum/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn--ghost" href="https://github.com/kuheli7" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <small>MCA · CHRIST University, Bengaluru</small>
+  </footer>
+</div>
+
+<script>
+const RENDER = 'Hosted on a free Render instance, so the first load can take about 30 seconds.';
+const STUDIES = [
+  { name: 'CostLens', kind: 'Cloud · AWS cost analysis', period: 'Oct 2026 – now', tags: ['ai', 'fullstack'],
+    tagline: 'Explains why an AWS bill changed, down to the resource and the CloudTrail event, every morning on Slack.',
+    stats: [['240/240', 'injected incidents traced to the right root cause'], ['To the cent', 'usage vs price split, checked by property tests'], ['720/720', 'invented facts caught by the validator, per test tier']],
+    note: 'Results are on synthetic billing data. Not yet run against a live AWS account.',
+    stack: ['Python', 'FastAPI', 'AWS Lambda', 'EventBridge', 'CloudTrail', 'React', 'Slack'],
+    code: 'https://github.com/kuheli7/costLens',
+    media: { video: '/media/costlens.mp4', poster: '/media/costlens-poster.webp', label: 'CostLens dashboard demo on synthetic data' } },
+  { name: 'App Review Battlecard', kind: 'Data and AI · Apify Actor', period: 'Nov 2026', tags: ['ai', 'fullstack'],
+    tagline: 'Reads your rivals’ latest app reviews and shows where their users are angry this week, and where yours are. 3rd at Apify’s AI Tools that Earn, Bengaluru.',
+    stats: [['~15 s', 'from app names to a finished battlecard'], ['$0.49', 'per battlecard on the Apify Store'], ['73–90%', 'agreement when a second AI pass re-labels a sample']],
+    stack: ['TypeScript', 'Node.js', 'Apify SDK', 'Crawlee', 'OpenRouter', 'Vitest'],
+    code: 'https://github.com/kuheli7/app-review-battlecard', live: 'https://apify.com/kuheli7/app-review-battlecard', liveLabel: 'On Apify Store',
+    media: { img: '/media/battlecard-report.webp', alt: 'Battlecard report for Swiggy vs Zomato: the share of recent 1–2★ reviews, star mix and reply rates' } },
+  { name: 'VoiceNav', kind: 'Accessibility · Browser extension + local AI', period: 'Oct 2026 – now', tags: ['ai'],
+    tagline: 'Hands-free browsing by voice: say “open the cheapest one” and it clicks the right link. No cloud, no API cost.',
+    stats: [['64% → 94%', 'command accuracy on a 50-command dev set'], ['82%', 'on 28 held-out commands it was never tuned on'], ['72/74', 'checks passed on 14 popular Indian websites']],
+    stack: ['JavaScript', 'Chrome extension (MV3)', 'Python', 'FastAPI', 'Ollama', 'Qwen2.5-3B', 'Whisper'],
+    code: 'https://github.com/kuheli7/VoiceNav',
+    media: { voice: true } },
+  { name: 'CreditLens', kind: 'Data and ML · Credit risk', period: 'Sep 2026', tags: ['ai', 'fullstack'],
+    tagline: 'Credit risk scoring that shows its reasons, with readable policy rules and plain-English questions turned into checked SQL.',
+    stats: [['0.233', 'holdout PR-AUC, against a 0.081 no-skill baseline'], ['0.728', 'holdout ROC-AUC'], ['144', 'engineered features from 122 raw columns']],
+    stack: ['Python', 'FastAPI', 'LightGBM', 'SHAP', 'Groq', 'SQLite', 'Docker'],
+    code: 'https://github.com/kuheli7/credit-risk-platform', live: 'https://creditlens-credit-risk-platform.onrender.com/?page=scoring', liveNote: RENDER,
+    media: { video: '/media/creditlens.mp4', poster: '/media/creditlens-poster.webp', label: 'CreditLens demo: scoring an applicant and reading the SHAP explanation' } },
+  { name: 'Policy Tree Editor', kind: 'Frontend · Visual editor', period: 'Oct 2026', tags: ['frontend'],
+    tagline: 'A drag-and-drop editor for compliance policy trees that won’t let you build a broken one.',
+    stats: [['0', 'cycles or orphans let through: the store refuses them'], ['1 step', 'per drag or edit in undo, not per keystroke'], ['Strict', 'TypeScript, zod-checked JSON import']],
+    stack: ['Next.js', 'TypeScript', 'React Flow', 'Zustand', 'dagre', 'zod'],
+    code: 'https://github.com/kuheli7/tree-editor', live: 'https://tree-editor-glynac.vercel.app/tree',
+    media: { video: '/media/tree-editor.mp4', poster: '/media/tree-editor-poster.webp', label: 'Policy Tree Editor demo: properties, search, templates, auto-layout and dark mode' } },
+];
+const BUILDS = [
+  { name: 'SecondEar', kind: 'Hackathon · PromptWars × Quad', tags: ['ai', 'fullstack'], wide: true,
+    sum: 'A calm second opinion for someone a scammer is pushing right now. Paste a message, share a screenshot or voice note, or let it listen to a call: it gives a plain verdict and the words to end the call. Offline rules set a safety floor, so a tricked model can never call an OTP request safe. English and five Indian languages.',
+    stack: ['Node.js', 'Express', 'Gemini API', 'PWA'], code: 'https://github.com/kuheli7/secondear', live: 'https://secondear-app.vercel.app',
+    img: '/media/secondear.webp', alt: 'SecondEar home page: “Is this a scam?” with call and message options' },
+  { name: 'Model Switch Verdict', kind: 'Open source · Team of 2', tags: ['ai'],
+    sum: 'A pull request to Nasiko, built with Saurabh for the Talk-N-Ops buildathon (joint 4th). An eval command answers “is the cheaper model safe to switch to?” with SAFE, NOT SAFE or NOT ENOUGH DATA, and can block a bad switch in CI.',
+    stack: ['Rust', 'Statistics', 'CI'], code: 'https://github.com/Nasiko-Labs/nasiko/pull/379', codeLabel: 'Pull request' },
+  { name: 'Sketch-to-Play', kind: 'Hackathon · Gemini 4 Sprints', tags: ['ai', 'frontend'], wide: true,
+    sum: 'Draw a game level on paper, snap a photo and play it in the browser. Gemini reads the sketch into a grid, a solver checks the level can be finished, and you can fix tiles before you play. A typed or spoken idea works too.',
+    stack: ['Node.js', 'Express', 'Gemini API', 'Canvas', 'Three.js'], code: 'https://github.com/kuheli7/sketch-to-play', live: 'https://sketch-to-play.vercel.app/',
+    img: '/media/works/sketch-to-play.webp', alt: 'Sketch-to-Play home: Draw. Generate. Play., with a sketchbook turning into a 3D world' },
+  { name: 'HubSpot Deals ETL', kind: 'Backend · Data pipeline', tags: ['fullstack'],
+    sum: 'Pulls HubSpot CRM deals into PostgreSQL with dlt. Scans checkpoint as they go, so they pause, resume and recover after a crash without skipping data. Tokens are encrypted at rest.',
+    stack: ['Python', 'Flask-RESTX', 'dlt', 'PostgreSQL', 'Docker'], code: 'https://github.com/kuheli7/hubspot-deals-etl' },
+  { name: 'Terac Studio Merch', kind: 'Hackathon · Apparel track', tags: ['frontend', 'design'], wide: true,
+    sum: 'A campaign-style merch shop for a design studio: a film that grows to full screen as you scroll, 63 pieces in five sections and close-up hotspots on the hero hoodie. Product photos are AI-generated concept renders.',
+    stack: ['HTML', 'CSS', 'JavaScript'], code: 'https://github.com/kuheli7/terac-studio-merch', live: 'https://terac-studio-merch.vercel.app',
+    img: '/media/terac-merch.webp', alt: 'Terac Studio product page for the Studio Hoodie' },
+  { name: 'Sales Pulse', kind: 'Dashboard', tags: ['frontend'],
+    sum: 'A sales dashboard built with Atomic Design: an API route aggregates 2,823 Kaggle order lines into charts, with a threshold filter and like-for-like year-on-year KPIs.',
+    stack: ['Next.js', 'TypeScript', 'Recharts'], code: 'https://github.com/kuheli7/sales-pulse', live: 'https://sales-pulse-dash-board.vercel.app/dashboard',
+    img: '/media/works/sales-pulse.webp', alt: 'Sales Pulse dashboard: KPI cards, monthly sales and sales by product line' },
+  { name: 'Highway Delite', kind: 'Full stack · Travel booking', tags: ['fullstack'],
+    sum: 'Browse travel experiences, pick a date and slot, apply a promo code and get a confirmation email. Bookings are atomic, so a slot can’t be double-booked.',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB'], code: 'https://github.com/kuheli7/travel-booking-app', live: 'https://travel-booking-app-1-qe62.onrender.com', liveNote: RENDER },
+  { name: 'DSA Revision Tracker', kind: 'Full stack', tags: ['fullstack'],
+    sum: 'Tracks daily DSA practice, revision progress and solved problems.',
+    stack: ['JavaScript', 'Node.js', 'Express', 'MongoDB'], code: 'https://github.com/kuheli7/DSA-Revision-Tracker', live: 'https://dsa-revision-tracker-gamma.vercel.app', liveNote: 'The backend wakes on a free Render instance, so the first request can take about 30 seconds.' },
+  { name: 'MindCare', kind: 'Team project · Full stack', tags: ['fullstack'],
+    sum: 'A mental well-being platform for students, with assessments for stress, anxiety, depression, burnout and sleep. I built the assessment flows, JWT authentication with bcrypt-hashed passwords, and the REST APIs.',
+    stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], code: 'https://github.com/kuheli7/MindCare', live: 'https://mindcaree.netlify.app/',
+    video: '/media/mindcare.mp4', poster: '/media/mindcare-poster.webp', label: 'MindCare demo: the home page and the list of assessments' },
+];
+const DESIGN = [
+  { name: 'Gulab & Co.', kind: 'Handmade mithai', tags: ['design', 'frontend'], sum: 'A sweet shop where customers build a festive dabba (gift box) and send the order on WhatsApp.',
+    code: 'https://github.com/kuheli7/Gulab-and-Co', live: 'https://gulab-and-co-sweet.vercel.app', img: '/media/gulab-scroll.webp', still: '/media/gulab-desktop.webp', alt: 'Gulab & Co. site scrolling' },
+  { name: 'Sip & Sage', kind: 'Slow coffee, good company', tags: ['design', 'frontend'], sum: 'A calm, photo-led café menu with a cart, per-table QR codes and a dark or light theme.',
+    code: 'https://github.com/kuheli7/sip-and-sage-cafe', live: 'https://sip-and-sage-cafe.vercel.app', img: '/media/sip-scroll.webp', still: '/media/sip-desktop.webp', alt: 'Sip & Sage site scrolling' },
+  { name: 'Brew & Bounce', kind: 'Big coffee. Bigger moods.', tags: ['design', 'frontend'], sum: 'A playful café with chunky shadows, coupons and a WhatsApp hand-off that types out the whole order.',
+    code: 'https://github.com/kuheli7/brew-and-bounce', live: 'https://brew-and-bounce.vercel.app', img: '/media/brew-scroll.webp', still: '/media/brew-desktop.webp', alt: 'Brew & Bounce site scrolling' },
+];
+const FUN = { name: 'Lumi’s Night Shift', kind: 'A tiny moth with so much sky', tags: ['design', 'frontend'],
+  sum: 'A small interactive world: Lumi has moods, eats cookies, plays a game and tells a bedtime story, all in a starry browser sky.',
+  live: 'https://kuheli7.github.io/lumi-baby-moth/', img: '/media/lumi-night-shift.webp', alt: 'Lumi’s Night Shift: a little moth on a cloud under a starry purple sky, next to a card of things to do' };
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ext = 'target="_blank" rel="noopener"';
+const stackList = (s) => `<ul class="stack">${s.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+const links = (p, solidLive = true) => `<div class="links">
+  ${p.live ? `<a class="btn ${solidLive ? 'btn--solid' : 'btn--ghost'}" href="${p.live}" ${ext}>${p.liveLabel || 'Live'} ↗</a>` : ''}
+  ${p.code ? `<a class="btn btn--ghost" href="${p.code}" ${ext}>${p.codeLabel || 'Code'} ↗</a>` : ''}
+  ${p.liveNote ? `<span class="live-note">${p.liveNote}</span>` : ''}</div>`;
+function mediaHTML(m) {
+  if (m.voice) return `<div class="media voice" role="img" aria-label="VoiceNav: a spoken command goes through rules, a resolver and a local model, then clicks the link">
+    <q>open the cheapest one</q><div class="wave" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="animation-delay:${(i * 0.08).toFixed(2)}s"></i>`).join('')}</div>
+    <div class="pipe" aria-hidden="true"><span>speech</span><span>rules</span><span>resolver</span><span>local LLM</span><span>click ✓</span></div></div>`;
+  if (m.video) return `<div class="media"><video muted loop playsinline preload="none" poster="${m.poster}" aria-label="${m.label}" data-src="${m.video}"></video></div>`;
+  const src = reduce && m.still ? m.still : m.img;
+  return `<div class="media"><img src="${src}" alt="${m.alt}" loading="lazy" decoding="async"></div>`;
+}
+
+document.getElementById('studies').innerHTML = STUDIES.map((p) => `
+  <article class="study reveal" data-tags="${p.tags}">
+    ${mediaHTML(p.media)}
+    <div>
+      <p class="kind">${p.kind} · ${p.period}</p>
+      <h3>${p.name}</h3>
+      <p class="tagline">${p.tagline}</p>
+      <div class="stats">${p.stats.map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+      ${p.note ? `<p class="note">${p.note}</p>` : ''}
+      ${stackList(p.stack)}
+      ${links(p)}
+    </div>
+  </article>`).join('');
+
+const card = (p) => `
+  <article class="card reveal${p.wide ? ' wide' : ''}" data-tags="${p.tags}">
+    ${p.img || p.video ? mediaHTML(p.video ? { video: p.video, poster: p.poster, label: p.label } : { img: p.img, still: p.still, alt: p.alt }) : ''}
+    <div class="card-body">
+      <p class="kind">${p.kind}</p>
+      <h3>${p.name}</h3>
+      <p class="sum">${p.sum}</p>
+      ${p.stack ? stackList(p.stack) : ''}
+      ${links(p, false)}
+    </div>
+  </article>`;
+document.getElementById('builds').innerHTML = BUILDS.map(card).join('');
+document.getElementById('design').innerHTML = DESIGN.map(card).join('');
+document.getElementById('fun').innerHTML = `
+  <article class="fun reveal" data-tags="${FUN.tags}">
+    ${mediaHTML({ img: FUN.img, alt: FUN.alt })}
+    <div><p class="kind">${FUN.kind}</p><h3 style="margin-top:10px;font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-0.035em;color:var(--ink)">${FUN.name}</h3>
+      <p class="tagline">${FUN.sum}</p>${links(FUN)}</div>
+  </article>`;
+
+// Filters
+const ALL = [...document.querySelectorAll('[data-tags]')];
+const FILTERS = [['all', 'All'], ['ai', 'AI'], ['fullstack', 'Full stack & backend'], ['frontend', 'Frontend'], ['design', 'Design']];
+const count = (k) => k === 'all' ? ALL.length : ALL.filter((el) => el.dataset.tags.split(',').includes(k)).length;
+document.getElementById('count').textContent = `${ALL.length} projects · 2026`;
+const fbox = document.getElementById('filters');
+fbox.innerHTML = FILTERS.map(([k, label], i) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${i === 0}">${label}<span>${count(k)}</span></button>`).join('');
+fbox.addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  fbox.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
+  const k = b.dataset.f;
+  ALL.forEach((el) => { el.hidden = k !== 'all' && !el.dataset.tags.split(',').includes(k); el.classList.add('in'); });
+  document.querySelectorAll('section.group').forEach((g) => g.classList.toggle('empty', !g.querySelector('[data-tags]:not([hidden])')));
+});
+
+// Reveal on scroll, and play demo videos only while they are on screen
+const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+  const el = en.target;
+  if (el.classList.contains('reveal') && en.isIntersecting) el.classList.add('in');
+  if (el.tagName === 'VIDEO') {
+    if (en.isIntersecting) { if (!el.src) el.src = el.dataset.src; if (!reduce) el.play().catch(() => {}); }
+    else el.pause();
+  }
+}), { threshold: 0.25 });
+document.querySelectorAll('.reveal, video[data-src]').forEach((el) => io.observe(el));
+if (reduce) document.querySelectorAll('video[data-src]').forEach((v) => { v.controls = true; });
+</script>
+</body>
+</html>

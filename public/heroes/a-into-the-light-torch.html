@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero A · Into the light · Kuheli Begum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #f2efe8; --dim: #8d887d; --light: #ffd9a8; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #000; color: var(--ink); font-family: Geist, system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .ui { position: relative; z-index: 2; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 28px clamp(20px, 4vw, 56px); pointer-events: none; }
+  .ui a, .ui button { pointer-events: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; font-size: 14px; opacity: 0; transition: opacity 1s; }
+  header nav { display: flex; gap: 28px; color: var(--dim); }
+  header nav a { color: inherit; text-decoration: none; transition: color .2s; }
+  header nav a:hover { color: var(--ink); }
+  .center { position: relative; align-self: center; justify-self: center; text-align: center; max-width: 960px; padding: 5vh 5vw; }
+  .center::before { content: ""; position: absolute; inset: -9vh -9vw; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.9), rgba(0,0,0,.72) 50%, rgba(0,0,0,0));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent); mask-image: radial-gradient(closest-side, #000 50%, transparent);
+    opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+  .center.lit::before { opacity: 1; }
+  h1 { text-shadow: 0 0 28px rgba(0,0,0,.85); }
+  h1 { font-weight: 400; font-size: clamp(44px, 7.4vw, 112px); letter-spacing: -0.045em; line-height: 1; min-height: 1em; }
+  h1 .name { color: var(--light); }
+  .sub { margin-top: 22px; font-family: "Geist Mono", monospace; font-size: clamp(15px, 1.4vw, 19px); color: var(--dim); min-height: 1.5em; }
+  .sub .caret { display: inline-block; width: .55em; height: 1.1em; background: var(--light); vertical-align: -0.2em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .actions { margin-top: 36px; display: flex; gap: 12px; justify-content: center; opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 500 15px Geist, sans-serif; text-decoration: none; color: #000; background: var(--ink); border: 1px solid var(--ink); transition: transform .2s, background .2s, box-shadow .3s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 40px -6px var(--light); }
+  .btn--ghost { background: transparent; color: var(--ink); border-color: rgba(242,239,232,.3); }
+  .btn--ghost:hover { border-color: var(--ink); }
+  footer { display: flex; justify-content: space-between; font: 12px "Geist Mono", monospace; color: var(--dim); opacity: 0; transition: opacity 1s; }
+  footer button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+  footer button:hover { color: var(--ink); }
+  .show header, .show footer { opacity: 1; }
+  .show .actions { opacity: 1; transform: none; }
+  .skip-hint { position: fixed; bottom: 28px; left: 50%; translate: -50% 0; z-index: 3; font: 12px "Geist Mono", monospace; color: #444; transition: opacity .6s; }
+  .show .skip-hint { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="ui" id="ui">
+  <header>
+    <strong style="font-weight:500">Kuheli Begum</strong>
+    <nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav>
+  </header>
+  <div class="center" id="center">
+    <h1 id="h1" aria-label="hi, I'm Kuheli."></h1>
+    <p class="sub" id="sub" aria-label="I'm into AI and code."></p>
+    <div class="actions">
+      <a class="btn" href="#">See my work</a>
+      <a class="btn btn--ghost" href="#">Get in touch</a>
+    </div>
+  </div>
+  <footer>
+    <span>MCA · CHRIST University, Bengaluru</span>
+    <button id="replay" type="button">↺ replay</button>
+  </footer>
+</div>
+<p class="skip-hint">click to skip</p>
+<script src="code.js"></script>
+<script>
+// The original sequence (light → fly in → code → greeting), with the joins between the stages smoothed:
+// each stage now overlaps the next a little and hands over its values instead of switching at a fixed moment.
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const ui = document.getElementById('ui'), h1 = document.getElementById('h1'), sub = document.getElementById('sub');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, dpr, t0, scrollY = 0, lastT = 0, textStarted = false, done = false, doneAt = 0;
+const LINE = 24, FONT = '15px "Geist Mono", monospace';
+const code = window.CODE;
+
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, 1.75);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', size); size();
+
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const inExpo = (x) => x === 0 ? 0 : Math.pow(2, 10 * x - 10);
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const smooth = (a, b, t) => { const x = ease((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+
+// Scroll speed (px/s): idle until the zoom, a rush, then a slow drift. The rush now builds up over half a second.
+function speed(ms) {
+  if (reduce) return 0;
+  if (ms < 4200) return 60 + (2600 - 60) * smooth(2900, 3500, ms);
+  const k = ease((ms - 4200) / 1600);
+  return 2600 + (22 - 2600) * outCubic(k);
+}
+
+function drawCode(alpha, scale, cx, cy) {
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(scale, scale); ctx.translate(-cx, -cy);
+  ctx.font = FONT; ctx.textBaseline = 'top';
+  const colW = Math.max(560, W * 0.5), cols = Math.ceil(W / colW) + 1;
+  const rows = Math.ceil(H / LINE) + 2;
+  for (let c = 0; c < cols; c++) {
+    const x = 40 + c * colW;
+    const off = (scrollY * (c % 2 ? 0.8 : 1) + c * 340);
+    const first = Math.floor(off / LINE);
+    for (let r = -1; r < rows; r++) {
+      const i = ((first + r) % code.length + code.length) % code.length;
+      const y = r * LINE - (off % LINE);
+      const line = code[i];
+      if (!line) continue;
+      // brighter near the vertical centre: the light source
+      const d = Math.abs(y - H / 2) / (H / 2);
+      const a = alpha * (0.16 + 0.5 * Math.max(0, 1 - d * 1.15));
+      ctx.fillStyle = line.startsWith('#') ? `rgba(255,217,168,${a})` : `rgba(242,239,232,${a})`;
+      ctx.fillText(line, x, y);
+    }
+  }
+  ctx.restore();
+}
+
+// ── The torch: the cursor lights the code, decodes it at the edge of the light, bends it like a lens
+//    and splits it into a red-orange and a blue fringe. The light lingers along the cursor's trail.
+const POOL = code.join('').replace(/\s+/g, '');            // the same characters as the background code
+const mouse = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, seen: false };
+const trail = [];
+const TRAIL = 1.0, SIG = 125, S2 = 2 * SIG * SIG;
+let CW = 9;
+addEventListener('pointermove', (e) => {
+  mouse.tx = e.clientX; mouse.ty = e.clientY;
+  if (!mouse.seen) { mouse.x = mouse.tx; mouse.y = mouse.ty; mouse.seen = true; }
+});
+
+function updateTorch(now, dt) {
+  if (!mouse.seen) return;
+  const px = mouse.x, py = mouse.y;
+  mouse.x += (mouse.tx - mouse.x) * 0.22; mouse.y += (mouse.ty - mouse.y) * 0.22;
+  const k = dt > 0 ? 1 / dt : 0;
+  mouse.vx += ((mouse.x - px) * k - mouse.vx) * 0.2; mouse.vy += ((mouse.y - py) * k - mouse.vy) * 0.2;
+  const last = trail[trail.length - 1];
+  if (!last || Math.hypot(last.x - mouse.x, last.y - mouse.y) > 14 || now - last.t > 120) trail.push({ x: mouse.x, y: mouse.y, t: now });
+  while (trail.length && (now - trail[0].t) / 1000 > TRAIL) trail.shift();
+}
+
+function lightAt(x, y, now) {
+  let L = 0;
+  for (let n = trail.length - 1; n >= 0; n--) {
+    const p = trail[n], age = (now - p.t) / 1000, dx = x - p.x, dy = y - p.y;
+    const v = Math.exp(-(dx * dx + dy * dy) / S2) * (1 - age / TRAIL) ** 1.5;
+    if (v > L) L = v;
+  }
+  return L;
+}
+
+function drawLit(tw, now) {
+  if (!trail.length || tw <= 0) return;
+  ctx.save();
+  ctx.font = FONT; ctx.textBaseline = 'top';
+  CW = ctx.measureText('M').width;
+  const colW = Math.max(560, W * 0.5), cols = Math.ceil(W / colW) + 1, rows = Math.ceil(H / LINE) + 2;
+  const speed = Math.min(1, Math.hypot(mouse.vx, mouse.vy) / 1400);
+  const vlen = Math.hypot(mouse.vx, mouse.vy) || 1, ux = mouse.vx / vlen, uy = mouse.vy / vlen;
+  const tick = Math.floor(now / 85);
+  const glyphs = [];
+  for (let c = 0; c < cols; c++) {
+    const x0 = 40 + c * colW, off = scrollY * (c % 2 ? 0.8 : 1) + c * 340, first = Math.floor(off / LINE);
+    for (let r = -1; r < rows; r++) {
+      const y = r * LINE - (off % LINE);
+      if (!trail.some((p) => Math.abs(p.y - y) < SIG * 2.6)) continue;
+      const i = ((first + r) % code.length + code.length) % code.length, line = code[i];
+      if (!line) continue;
+      for (let j = 0; j < line.length; j++) {
+        const ch = line[j];
+        if (ch === ' ') continue;
+        const gx = x0 + j * CW, gy = y;
+        const L = lightAt(gx + CW / 2, gy + 8, now) * tw;
+        if (L < 0.04) continue;
+        // lens: push glyphs out from the cursor, and smear them along its motion
+        const dx = gx - mouse.x, dy = gy + 8 - mouse.y, d = Math.hypot(dx, dy) || 1;
+        const g = Math.exp(-(d * d) / (2 * 110 * 110)) * tw;
+        const bulge = 15 * g, smear = 24 * g * speed;
+        const sx = gx + (dx / d) * bulge - ux * smear, sy = gy + (dy / d) * bulge - uy * smear;
+        // only the rim of the light is still "building": glyphs there flicker through the code's own characters
+        const rim = L > 0.08 && L < 0.3 && (i * 31 + j * 17 + tick) % 2 === 0;
+        const glyph = rim ? POOL[(i * 131 + j * 29 + tick * 7) % POOL.length] : ch;
+        glyphs.push({ gx, gy, sx, sy, glyph, L, g, dx, dy, d });
+      }
+    }
+  }
+  // pass 1: hide the dim original under every lit glyph, so nothing reads doubled
+  for (const q of glyphs) { ctx.fillStyle = `rgba(0,0,0,${Math.min(0.92, q.L * 2)})`; ctx.fillRect(q.gx - 1, q.gy, CW + 2, LINE); }
+  // pass 2: the lit glyphs, warmer the brighter they are, with the colour fringe near the cursor
+  for (const q of glyphs) {
+    const a = Math.min(1, 0.22 + q.L * 0.95), warm = Math.min(1, q.L * 1.3);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = `rgba(${242 + 13 * warm | 0},${239 - 22 * warm | 0},${232 - 64 * warm | 0},${a})`;
+    ctx.fillText(q.glyph, q.sx, q.sy);
+    const f = q.g * (0.45 + 0.55 * speed);
+    if (f > 0.04) {
+      const o = 2.5 + 12 * f;
+      const ox = (q.dx / q.d) * o * 0.6 - ux * o * speed, oy = (q.dy / q.d) * o * 0.6 - uy * o * speed;
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = `rgba(255,88,30,${0.95 * f * a})`; ctx.fillText(q.glyph, q.sx + ox, q.sy + oy);
+      ctx.fillStyle = `rgba(60,138,255,${0.8 * f * a})`; ctx.fillText(q.glyph, q.sx - ox, q.sy - oy);
+    }
+  }
+  ctx.restore();
+}
+
+// How lit the point of light is: fades in from black with two soft flickers, like a bulb warming up
+function lightLevel(ms) {
+  const k = smooth(600, 2000, ms);
+  const flicker = 1 - 0.45 * Math.exp(-(((ms - 1050) / 90) ** 2)) - 0.3 * Math.exp(-(((ms - 1380) / 80) ** 2));
+  return k * flicker;
+}
+
+function frame(now) {
+  if (!t0) t0 = now;
+  const ms = now - t0, dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now;
+  scrollY += speed(ms) * dt;
+  updateTorch(now, dt);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const cx = W / 2, cy = H / 2, diag = Math.hypot(W, H);
+
+  if (ms < 2000) {
+    // a point of light switches on
+    const L = lightLevel(ms);
+    if (L > 0.001) glow(cx, cy, 3 + 3 * smooth(600, 2000, ms), 60 + 70 * smooth(600, 2000, ms), L);
+  } else if (ms < 3400) {
+    // fly into it: the aperture opens and the code inside grows to full size
+    const k = inExpo(ease((ms - 2000) / 1400));
+    const r = 6 + k * diag;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,217,168,0.10)'); g.addColorStop(1, 'rgba(255,217,168,0.02)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    drawCode(1, 0.06 + 0.94 * k, cx, cy);
+    ctx.restore();
+    // the bright point carries on and fades as the ring takes over, so there is no jump at the hand-over
+    const hand = 1 - smooth(2000, 2700, ms);
+    if (hand > 0) glow(cx, cy, 6 + r * 0.3, 130 + r * 0.4, hand);
+    glow(cx, cy, r, r * 0.25 + 80, (1 - k * 0.8) * smooth(2000, 2400, ms), true);
+  } else {
+    const dim = done ? 1 - 0.45 * smooth(doneAt, doneAt + 1200, ms) : 1;
+    drawCode(dim, 1, cx, cy);
+    // the warm wash from inside the light lingers, then fades
+    const wash = 1 - smooth(3400, 4400, ms);
+    if (wash > 0) {
+      const w = ctx.createRadialGradient(cx, cy, 0, cx, cy, diag);
+      w.addColorStop(0, `rgba(255,217,168,${0.10 * wash})`); w.addColorStop(1, `rgba(255,217,168,${0.02 * wash})`);
+      ctx.fillStyle = w; ctx.fillRect(0, 0, W, H);
+    }
+    // light pooled behind the words; the darkening now eases in instead of dropping in one frame
+    const v = smooth(3400, 4900, ms);
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.55);
+    g.addColorStop(0, `rgba(0,0,0,${0.78 * v})`); g.addColorStop(0.45, `rgba(0,0,0,${0.55 * v})`); g.addColorStop(1, `rgba(0,0,0,${0.92 * v})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const l = ctx.createRadialGradient(cx, cy, 0, cx, cy, 420);
+    l.addColorStop(0, `rgba(255,217,168,${0.10 * v})`); l.addColorStop(1, 'rgba(255,217,168,0)');
+    ctx.fillStyle = l; ctx.fillRect(0, 0, W, H);
+    drawLit(smooth(5200, 6400, ms), now);
+    if (!textStarted && ms > 4700) { textStarted = true; writeText(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+function glow(x, y, core, halo, a, ring) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, core + halo);
+  if (ring) {
+    g.addColorStop(Math.max(0, core / (core + halo) - 0.02), 'rgba(255,217,168,0)');
+    g.addColorStop(core / (core + halo), `rgba(255,236,210,${0.5 * a})`);
+  } else {
+    g.addColorStop(0, `rgba(255,248,236,${a})`);
+    g.addColorStop(core / (core + halo), `rgba(255,217,168,${0.8 * a})`);
+  }
+  g.addColorStop(1, 'rgba(255,217,168,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, core + halo, 0, Math.PI * 2); ctx.fill();
+}
+
+// The greeting resolves out of code characters, then the second line types
+const CHARS = POOL;
+function scramble(el, html, plain, dur) {
+  return new Promise((res) => {
+    const start = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - start) / dur);
+      const n = Math.floor(plain.length * k);
+      let s = '';
+      for (let i = 0; i < plain.length; i++) s += i < n || plain[i] === ' ' ? plain[i] : CHARS[(Math.random() * CHARS.length) | 0];
+      el.textContent = s;
+      if (k < 1) requestAnimationFrame(tick); else { el.innerHTML = html; res(); }
+    })(start);
+  });
+}
+function type(el, text, cps) {
+  return new Promise((res) => {
+    let i = 0;
+    const id = setInterval(() => {
+      el.innerHTML = text.slice(0, ++i) + '<span class="caret"></span>';
+      if (i >= text.length) { clearInterval(id); res(); }
+    }, 1000 / cps);
+  });
+}
+async function writeText() {
+  document.getElementById('center').classList.add('lit');
+  await scramble(h1, 'hi, I’m <span class="name">Kuheli</span>.', 'hi, I’m Kuheli.', 900);
+  await new Promise((r) => setTimeout(r, 250));
+  await type(sub, 'I’m into AI and code.', 22);
+  finish();
+}
+function finish() {
+  if (done) return;
+  done = true; doneAt = performance.now() - t0;
+  ui.classList.add('show'); document.body.classList.add('show');
+}
+function skip() {
+  if (done) return;
+  t0 = performance.now() - 6000; textStarted = true;
+  document.getElementById('center').classList.add('lit');
+  h1.innerHTML = 'hi, I’m <span class="name">Kuheli</span>.';
+  sub.innerHTML = 'I’m into AI and code.<span class="caret"></span>';
+  finish();
+}
+addEventListener('pointerdown', (e) => { if (!e.target.closest('a,button')) skip(); });
+addEventListener('keydown', skip);
+document.getElementById('replay').onclick = () => location.reload();
+
+document.fonts.ready.then(() => {
+  if (reduce) skip();
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
