@@ -558,6 +558,8 @@ body:has(.qr[open]) { overflow: hidden; }
   object-fit: cover;
   pointer-events: none;
 }
+:is(.ground, .piano-film > img)[loading="eager"] { opacity: 0; }
+:is(.ground, .piano-film > img)[loading="eager"].loaded { opacity: 1; transition: opacity .35s; }
 .piano-film > video { opacity: 0; }
 .piano-film > video.on { opacity: 1; transition: opacity .3s; }
 @media (max-width: 760px), (max-height: 480px) {
