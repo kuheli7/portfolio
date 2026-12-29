@@ -2,3 +2,5 @@ meow-hub-art
 .next
 node_modules
 *.tsbuildinfo
+.env*
+.vercel
