@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ArtImage } from "@/components/Theme";
 import type { ReactNode } from "react";
 import { ExternalIcon, GitHubIcon } from "./icons";
 
@@ -6,8 +6,8 @@ export function PageTitle({ title, art }: { title: string; art: string }) {
   return (
     <header className="page-title">
       <h1>{title}</h1>
-      <Image src={`/art/${art}.webp`} alt="" width={art === "quill" ? 116 : 52} height={48}
-        className="h-12 object-contain" loading="eager" unoptimized />
+      <ArtImage src={`/art/${art}.webp`} alt="" width={art === "quill" ? 116 : 52} height={48}
+        className="h-12 object-contain" loading="eager" />
     </header>
   );
 }

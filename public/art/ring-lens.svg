@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <defs>
+    <!-- Red and green pull samples toward the centre on the x and y axes. -->
+    <linearGradient id="x">
+      <stop stop-color="#ff8000"/>
+      <stop offset="1" stop-color="#008000"/>
+    </linearGradient>
+    <linearGradient id="y" x2="0" y2="1">
+      <stop stop-color="#80ff00"/>
+      <stop offset="1" stop-color="#800000"/>
+    </linearGradient>
+    <!-- Neutral grey leaves the flat part of the plate undistorted. -->
+    <radialGradient id="face">
+      <stop offset=".88" stop-color="#808080"/>
+      <stop offset=".99" stop-color="#808080" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#x)"/>
+  <rect width="100" height="100" fill="url(#y)" opacity=".5"/>
+  <rect width="100" height="100" fill="url(#face)"/>
+</svg>

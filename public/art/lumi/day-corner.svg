@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 60 60">
+  <defs>
+    <linearGradient id="foil" x2=".45" y2="1">
+      <stop stop-color="#bb7b25"/>
+      <stop offset=".32" stop-color="#f7d474"/>
+      <stop offset=".58" stop-color="#c28430"/>
+      <stop offset="1" stop-color="#e5b452"/>
+    </linearGradient>
+    <g id="sprig" stroke="#af7026" fill="url(#foil)" stroke-width=".85" stroke-linejoin="round">
+      <path d="M12 17C27 0 40 6 56 3C40 8 28 1 12 17Z"/>
+      <circle cx="56" cy="3.2" r="1.45"/>
+      <path d="M29 8Q34 4 42 9Q34 16 29 8ZM21 10Q18 6 23 1Q26 7 21 10Z"/>
+      <path d="M30 8L36 9" fill="none" stroke="#ffecae"/>
+    </g>
+  </defs>
+  <use xlink:href="#sprig"/>
+  <use xlink:href="#sprig" transform="matrix(0 1 1 0 0 0)"/>
+  <path d="M14 14Q5 14 8 8Q14 5 14 14ZM15 15Q23 14 25 20L22 21L21 24Q15 24 15 15Z" fill="url(#foil)" stroke="#ae7228" stroke-width="1.1"/>
+  <circle cx="14.5" cy="14.5" r="2.1" fill="#f7d77f" stroke="#b67728"/>
+</svg>

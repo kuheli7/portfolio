@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
 import { ProjectPainting } from "@/components/ProjectPainting";
 import { ProjectMedia } from "@/components/ProjectMedia";
+import { ProjectBackLink, ProjectFrame } from "@/components/ProjectTransition";
 import { CodeLink, LiveLink, TagList, Window } from "@/components/ui";
 import { caseStudies, getCaseStudy } from "@/data/projects";
 
@@ -41,22 +42,25 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
   const next = caseStudies[(caseStudies.indexOf(project) + 1) % caseStudies.length];
 
   return (
-    <article className="mx-auto max-w-[840px] px-4 pt-8 pb-20 sm:px-6">
-      <Link
+    <article className="case-study mx-auto max-w-[840px] px-4 pt-8 pb-20 sm:px-6">
+      <ProjectBackLink
         href="/work"
         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-soft transition-colors hover:text-btn"
       >
         <ArrowLeftIcon /> All projects
-      </Link>
+      </ProjectBackLink>
 
       <header className="card mt-5 flow-root p-5 sm:p-6">
+        <ProjectFrame slug={slug}>
+          <div className="project-paper" aria-hidden="true" />
+        </ProjectFrame>
         <div className="float-right ml-3 w-20 sm:w-32"><ProjectPainting slug={slug} eager /></div>
         <p className="text-sm text-soft">
           {project.kind} · {project.period}
         </p>
         <h1 className="mt-2 clear-both sm:clear-none">{project.name}</h1>
-        <p className="mt-3 font-medium">{project.tagline}</p>
-        <p className="mt-3">{project.summary}</p>
+        <p className="project-intro mt-3 font-medium">{project.tagline}</p>
+        <p className="project-intro mt-3">{project.summary}</p>
 
         {project.stats.length > 0 && (
           <dl className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -84,7 +88,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
             <li key={id}>
               <a
                 href={`#${id}`}
-                className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 py-2 text-soft transition-colors hover:border-btn hover:text-btn"
+                className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-3 py-2 text-soft transition-colors hover:border-btn hover:text-btn"
               >
                 {label}
               </a>
@@ -135,9 +139,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/projects/[sl
       </Section>
 
       <nav aria-label="More case studies" className="mt-16 flex flex-wrap justify-between gap-4 border-t border-line pt-8">
-        <Link href="/work" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-soft transition-colors hover:text-btn">
+        <ProjectBackLink href="/work" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-soft transition-colors hover:text-btn">
           <ArrowLeftIcon /> All projects
-        </Link>
+        </ProjectBackLink>
         <Link href={`/projects/${next.slug}`} className="card card-hover max-w-sm p-5">
           <span className="inline-flex items-center gap-1.5 text-sm text-soft">
             Next case study <ArrowRightIcon />

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1528 564" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cloth" x2="0" y2="1">
+      <stop stop-color="#ece1fa"/>
+      <stop offset=".12" stop-color="#c5addf"/>
+      <stop offset=".82" stop-color="#b49acd"/>
+      <stop offset=".97" stop-color="#ad8ac5"/>
+      <stop offset=".983" stop-color="#dbc2eb"/>
+      <stop offset="1" stop-color="#9775ac"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#aa7235"/>
+      <stop offset=".028" stop-color="#edc578"/>
+      <stop offset=".1" stop-color="#c3883f"/>
+      <stop offset=".21" stop-color="#f6dc96"/>
+      <stop offset=".35" stop-color="#c68940"/>
+      <stop offset=".43" stop-color="#eac273"/>
+      <stop offset=".535" stop-color="#99612b"/>
+      <stop offset=".58" stop-color="#ebbd66"/>
+      <stop offset=".68" stop-color="#be8134"/>
+      <stop offset=".82" stop-color="#ffdf92"/>
+      <stop offset=".92" stop-color="#c58a3d"/>
+      <stop offset=".98" stop-color="#f2ce80"/>
+      <stop offset="1" stop-color="#a86e33"/>
+    </linearGradient>
+    <linearGradient id="paper">
+      <stop stop-color="#f2e1cc"/>
+      <stop offset=".016" stop-color="#fbf3e7"/>
+      <stop offset=".24" stop-color="#fffaf2"/>
+      <stop offset=".46" stop-color="#fcf5eb"/>
+      <stop offset=".51" stop-color="#f8ecdb"/>
+      <stop offset=".529" stop-color="#f1e2ce"/>
+      <stop offset=".535" stop-color="#e5d1b9"/>
+      <stop offset=".54" stop-color="#f2e4d1"/>
+      <stop offset=".56" stop-color="#faf2e7"/>
+      <stop offset=".76" stop-color="#fffaf5"/>
+      <stop offset=".975" stop-color="#fcf5eb"/>
+      <stop offset="1" stop-color="#f0ddc2"/>
+    </linearGradient>
+    <linearGradient id="turn" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".72"/>
+      <stop offset=".035" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".94" stop-color="#bd8340" stop-opacity="0"/>
+      <stop offset=".986" stop-color="#ba823d" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#fff9eb" stop-opacity=".8"/>
+    </linearGradient>
+    <path id="cover" d="M13 62Q14 18 56 16L639 9Q772 7 817 24Q854 7 981 9L1470 15Q1510 15 1514 61L1525 506Q1527 556 1481 556H847Q842 561 817 561T787 556H47Q1 556 3 506Z"/>
+    <path id="leaf" d="M22 57Q23 19 57 19L636 12Q774 10 817 28Q853 10 984 12L1467 18Q1501 18 1505 56L1515 478Q1517 526 1475 526L995 521Q871 519 817 541Q768 519 637 521L52 525Q10 525 11 481Z"/>
+    <!-- The outer edges fan out more than the sewn gutter. -->
+    <path id="edge" d="M24 52L10 489Q9 532 52 532L638 529Q773 528 817 542Q863 528 996 529L1476 533Q1518 533 1516 489L1502 52"/>
+    <path id="base" d="M23 52L9 494Q8 538 51 538L638 536Q759 535 817 544Q876 535 995 536L1477 539Q1519 539 1517 494L1503 52"/>
+    <g id="stack" fill="url(#gold)" stroke-linejoin="round">
+      <use xlink:href="#base" y="8" stroke="#91603a" stroke-width="2"/>
+      <use xlink:href="#base" y="6" stroke="#fff2c2" stroke-width="3"/>
+      <use xlink:href="#base" y="3" stroke="#bd7c34" stroke-width="1.5"/>
+      <use xlink:href="#base" stroke="#fff8df" stroke-width="2.5"/>
+      <use xlink:href="#edge" y="3" stroke="#a5672d" stroke-width="1.5"/>
+      <use xlink:href="#edge" stroke="#fff3d5" stroke-width="3"/>
+      <use xlink:href="#leaf" y="3" stroke="#ae783c" stroke-width="1.5"/>
+      <use xlink:href="#leaf" y="1.6" stroke="#fff2c5" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <use xlink:href="#cover" y="2" fill="#8c6d9d" stroke="#715480" stroke-width="1.5"/>
+  <use xlink:href="#cover" fill="url(#cloth)" stroke="#ab8fc4" stroke-width="2"/>
+  <use xlink:href="#cover" transform="translate(4 2) scale(.995 .988)" fill="none" stroke="#f4e6ff" stroke-width="1.6"/>
+  <path d="M786 542Q789 550 787 556Q817 565 847 556Q844 550 847 542" fill="url(#cloth)" stroke="#8b669f"/>
+  <use xlink:href="#stack"/>
+  <use xlink:href="#leaf" fill="url(#paper)" stroke="#e1c9a4" stroke-width="1.6"/>
+  <use xlink:href="#leaf" fill="url(#turn)" stroke="#fffdf2" stroke-width="2" transform="translate(4 2.5) scale(.995 .99)"/>
+  <path d="M817 28Q815 268 817 541" fill="none" stroke="#b89973" opacity=".48" stroke-width="1.4"/>
+  <path d="M819 28Q817 268 819 540" fill="none" stroke="#fff8e7" opacity=".58" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 70 130">
+  <defs>
+    <linearGradient id="silk" x2=".1" y2="1">
+      <stop stop-color="#b795cf"/>
+      <stop offset=".052" stop-color="#e5d4fa"/>
+      <stop offset=".18" stop-color="#c7afe1"/>
+      <stop offset=".52" stop-color="#b79ace"/>
+      <stop offset=".87" stop-color="#cdb5e1"/>
+      <stop offset="1" stop-color="#a988c4"/>
+    </linearGradient>
+    <linearGradient id="weft">
+      <stop stop-color="#5d3869" stop-opacity=".42"/>
+      <stop offset=".16" stop-color="#7f4d8d" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset=".87" stop-color="#663575" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#61346b" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="star" x2=".35" y2="1">
+      <stop stop-color="#ffedac"/>
+      <stop offset=".4" stop-color="#ffe17e"/>
+      <stop offset=".53" stop-color="#fff7d2"/>
+      <stop offset="1" stop-color="#e3a746"/>
+    </linearGradient>
+    <path id="tail" d="M12 2H51Q62 2 63 22L67 125L44 102L22 125L18 22Q17 4 12 2Z"/>
+    <path id="ray" d="M0 -2Q-3.5 -8 0 -18Q3.5 -8 0 -2Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <path d="M2 15Q4 2 12 2Q21 2 22 15Z" fill="#61456e" stroke="#9f7cb1" stroke-width="2"/>
+    <use xlink:href="#tail" fill="url(#silk)" stroke="#805b91" stroke-width="2.5"/>
+    <use xlink:href="#tail" fill="url(#weft)" stroke="#f2ddfd" stroke-width="1.1"/>
+    <path d="M17 4Q22 7 22 23L26 115L44 96L62 115L59 23Q58 6 52 4" fill="none" stroke="#7d5689" stroke-width="2"/>
+    <path d="M17 4Q22 7 22 23L26 115L44 96L62 115L59 23Q58 6 52 4" fill="none" stroke="#ffe7af" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3.2 3.6"/>
+  </g>
+  <g transform="translate(42 60) rotate(-2)" fill="url(#star)" stroke="#b57f37" stroke-width=".65">
+    <use xlink:href="#ray"/>
+    <use xlink:href="#ray" transform="rotate(180)"/>
+    <use xlink:href="#ray" transform="rotate(90) scale(.9 .8)"/>
+    <use xlink:href="#ray" transform="rotate(-90) scale(.9 .8)"/>
+    <path d="M-10 -11Q0 4 10 -11Q-4 0 10 11Q0 -4 -10 11Q4 0 -10 -11Z"/>
+    <circle r="3" fill="#fff4b8"/>
+  </g>
+</svg>

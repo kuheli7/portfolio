@@ -1,0 +1,669 @@
+.home-gallery {
+  --shade: 81 39 119;
+  --rim: color-mix(in srgb, var(--edge) 44%, var(--paper));
+  --deck: #e4d8f6;
+  --spark: #c59143;
+  --copy: color-mix(in srgb, var(--ink), #38303c 45%);
+  overflow: clip;
+}
+[data-theme="dark"] .home-gallery {
+  --shade: 7 1 22;
+  --rim: #60517e;
+  --deck: #120d22; /* darker plate at night so the cards stand out */
+  --spark: var(--gold);
+  --copy: var(--ink);
+}
+.home-gallery :is(h2, h3) { letter-spacing: -.035em; }
+[data-theme="dark"] .home-gallery :is(h2, h3, dt) { color: #fff2d9; }
+.home-all {
+  display: inline-flex;
+  gap: .35em;
+  align-items: center;
+  min-height: 44px;
+  color: var(--btn);
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  font-weight: 600;
+}
+.home-all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* One shared colour at the seam, picked from the current painting. */
+main:has(> .hero) {
+  --horizon: #decef8;
+  --gallery-sky: #e4dbfb;
+}
+main:has(> .hero [data-scene="garden"]) { --horizon: #f5e7dd; }
+main:has(> .hero [data-scene="library"]) { --horizon: #f2e1e9; }
+main:has(> .hero [data-scene="wisteria"]) { --horizon: #f0e0fa; }
+[data-theme="dark"] main:has(> .hero) {
+  --horizon: #38305a;
+  --gallery-sky: #211b3e;
+}
+[data-theme="dark"] main:has(> .hero [data-scene="lake"][data-initial="false"]) { --horizon: #332d59; }
+[data-theme="dark"] main:has(> .hero [data-scene="garden"]) { --horizon: #3a3051; }
+[data-theme="dark"] main:has(> .hero [data-scene="library"]) { --horizon: #382a46; }
+[data-theme="dark"] main:has(> .hero [data-scene="wisteria"]) { --horizon: #32244e; }
+
+/* The original painting and carousel share a scale. Only the margins grow. */
+.home-ring {
+  --stage-limit: clamp(1200px, 180svh, 1600px);
+  --sky-top: clamp(56px, 7.2vw, 106px);
+  /* Move the painting and the carousel together, independently of the title. */
+  --art-gap: clamp(44px, 4.8vw, 80px);
+  --sky: url("/art/featured-daylight.webp");
+  container-type: inline-size;
+  position: relative;
+  padding-top: var(--sky-top);
+  background: linear-gradient(var(--horizon), var(--gallery-sky) calc(var(--sky-top) + 52px),
+    transparent calc(var(--sky-top) + 212px));
+}
+/* The day painting includes the blossoms, both animals and the clouds.
+   Only the cards, type and glass platform sit above it. */
+.ring-sky, .ring-stage::after {
+  pointer-events: none;
+  background: var(--sky) center bottom / 100% 100% no-repeat;
+}
+.ring-sky {
+  position: absolute;
+  inset: var(--sky-top) 0 0;
+  mask-image: linear-gradient(transparent, #0009 3%, black 8% 94%, transparent);
+}
+[data-theme="light"] .home-ring {
+  --sky-top: clamp(42px, 5.5vw, 96px);
+  --ink: #49395f;
+  --btn: #705a94;
+  --rail: #f3effa;
+  --line: #ede9f2;
+}
+/* Use the open sky between the branches to carry the hero's horizon
+   into the full painting. Keep the artwork and the cards on the same scale. */
+[data-theme="light"] .home-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--sky-top) * 2);
+  background: var(--sky) center 31% / 180% auto no-repeat;
+  mask-image: linear-gradient(transparent, #0004 18%, black 52% 82%, transparent);
+  pointer-events: none;
+}
+[data-theme="dark"] .home-ring {
+  --sky: url("/art/night/featured-sky.webp");
+  --sky-left: url("/art/night/featured-left.webp");
+  --sky-right: url("/art/night/featured-right.webp");
+}
+/* The night painting has separate wings for wide screens. */
+:where([data-theme="dark"]) .ring-stage::after,
+:where([data-theme="dark"]) .ring-sky {
+  --painting: min(100cqw, var(--stage-limit));
+  --wing: max(var(--painting) * .55, 50cqw - var(--painting) * .45);
+  --offset: calc(var(--painting) * .45 + var(--wing) / 2);
+  --sky-height: 100%;
+  background:
+    var(--sky-left) calc(50% - var(--offset)) bottom / var(--wing) var(--sky-height) no-repeat,
+    var(--sky-right) calc(50% + var(--offset)) bottom / var(--wing) var(--sky-height) no-repeat,
+    radial-gradient(ellipse 8.8% 11.9% at 4.8% 5.3%, #120e30 88%, transparent)
+      center bottom / var(--painting) var(--sky-height) no-repeat,
+    var(--sky) center bottom / var(--painting) var(--sky-height) no-repeat;
+}
+:where([data-theme="dark"]) .ring-sky {
+  inset: calc(var(--sky-top) + var(--art-gap)) 0 auto;
+  height: calc((100% - var(--sky-top) - var(--art-gap)) * 1.04);
+  mask-image: linear-gradient(transparent, black 17% 90%, transparent);
+}
+:where([data-theme="dark"]) .home-ring::before, :where([data-theme="dark"]) .home-ring::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 28px;
+  width: min(22%, 440px);
+  aspect-ratio: 600 / 355;
+  background: url("/art/blossoms.png") center / contain no-repeat;
+  filter: hue-rotate(-28deg) saturate(.94) brightness(.84);
+  pointer-events: none;
+}
+:where([data-theme="dark"]) .home-ring::before {
+  left: -1.5%;
+  width: min(19.5%, 390px);
+  transform: scaleX(-1) rotate(5deg);
+}
+:where([data-theme="dark"]) .home-ring::after { right: -1.7%; top: 18px; }
+/* Keep the animals proportional when the screen outgrows the carousel. */
+@container (min-width: 1201px) or (700px < width <= 1066px) {
+  [data-theme="light"] .ring-sky::before,
+  [data-theme="light"] .ring-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--sky) left center / min(100cqw, var(--stage-limit)) 100% no-repeat;
+    mask-image: linear-gradient(to right, black 52%, transparent min(82%, var(--stage-limit) * .48));
+  }
+  [data-theme="light"] .ring-sky::after {
+    inset: 0 0 0 50%;
+    background-position: right center;
+    mask-image: linear-gradient(to left, black 52%, transparent min(82%, var(--stage-limit) * .48));
+  }
+}
+.ring-size {
+  container-type: inline-size;
+  max-width: var(--stage-limit);
+  margin: auto;
+}
+.ring-stage {
+  isolation: isolate;
+  --radius: 28.75em;
+  --tilt: 17deg;
+  --turn: 0deg;
+  --yaw: 33deg;
+  --shrink: .26;
+  --drag-factor: .84;
+  --width: 29em;
+  --height: 32.125em;
+  --center: 14.5em;
+  position: relative;
+  /* Reserve the outer sixth on either side of the painting for the animals. */
+  font-size: 1cqw;
+  /* The two back prints peak at 6.953em, the title row ends at 5.75em. */
+  --extra-gap: calc(4.1em + var(--art-gap));
+  height: calc(56.25em + var(--extra-gap));
+}
+.ring-gallery { position: absolute; inset: var(--extra-gap) 0 0; pointer-events: none; }
+.ring-scene, .ring-tabs { pointer-events: auto; }
+.ring-stage h2 {
+  padding-top: .85em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  font-size: 2.875em;
+}
+.ring-stage h2::before, .ring-stage h2::after {
+  content: "✦";
+  font: .44em/1 Georgia, serif;
+  width: 5em;
+  text-align: right;
+  color: var(--title-star, var(--spark));
+  background: linear-gradient(90deg, transparent, var(--title-line, var(--gold))) left center / calc(100% - 1.3em) 1px no-repeat;
+}
+.ring-stage h2::after { transform: scaleX(-1); }
+[data-theme="light"] .ring-stage h2 {
+  --title-star: #998cb2;
+  --title-line: #bcafd66e;
+}
+@container (min-width: 1067px) {
+  /* Place the heading at 5.7% and front card at 18.1% of the painting's width. */
+  [data-theme="light"] .ring-stage { --extra-gap: 4.5em; }
+  [data-theme="light"] .ring-stage h2 { padding-top: 1.42em; }
+  [data-theme="light"] .ring-stage h2::before,
+  [data-theme="light"] .ring-stage h2::after { width: 3.8em; font-size: .39em; }
+}
+[data-theme="light"] .ring-deck i { display: none; }
+.ring-deck i, .home-rule::after {
+  position: absolute;
+  width: 1em;
+  height: 1.2em;
+  background: var(--gold);
+  clip-path: polygon(50% 0,60% 32%,70% 42%,100% 50%,70% 59%,60% 69%,50% 100%,40% 69%,30% 59%,0 50%,30% 42%,40% 32%);
+}
+.ring-deck {
+  --tint: rgb(178 146 246 / .18);
+  --shine: 255 255 255;
+  --reflection: rgb(var(--shine) / .36);
+  --frost: blur(3px) saturate(1.18) brightness(1.04);
+  pointer-events: none;
+  position: absolute;
+  width: 70%;
+  height: 42%;
+  left: 15%;
+  top: 44%;
+  border-radius: 50%;
+  background: var(--tint);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow:
+    inset 0 -1px 1px rgb(var(--shine) / .6),
+    inset 0 -6px 9px rgb(var(--shade) / .32),
+    0 2px 3px rgb(var(--shade) / .2),
+    0 18px 26px -9px rgb(var(--shade) / .24),
+    0 36px 48px -22px rgb(var(--shade) / .22);
+}
+[data-theme="light"] .ring-deck {
+  --tint: rgb(240 232 255 / .20);
+  --reflection: rgb(var(--shine) / .12);
+  --frost: blur(1.5px) saturate(.95) brightness(1.025);
+  box-shadow:
+    inset 0 -1px 1px rgb(255 255 255 / .65),
+    inset 0 -.42em .45em rgb(var(--shade) / .18),
+    0 .14em .23em rgb(var(--shade) / .10),
+    0 .95em 1.6em -.55em rgb(var(--shade) / .24);
+}
+[data-theme="light"] .ring-deck::before { box-shadow: inset 0 -2px 5px #fff6, 0 2px 5px #7c5d992e; }
+[data-theme="light"] .ring-deck::after { opacity: .32; }
+[data-theme="dark"] .ring-deck {
+  --tint: rgb(13 4 27 / .51);
+  --shine: 210 201 255;
+  --reflection: rgb(var(--shine) / .15);
+}
+/* Limit SVG backdrop refraction to Blink. Other engines keep the same frost. */
+@supports (-webkit-app-region: no-drag) and (backdrop-filter: url(#ring-lens)) {
+  .ring-deck { backdrop-filter: var(--frost) url(#ring-lens); }
+}
+/* The top face sits just above the lower lip. Both share one backdrop. */
+.ring-deck::before, .ring-deck::after { content: ""; position: absolute; border-radius: inherit; }
+.ring-deck::before {
+  inset: 0 0 .8em;
+  background:
+    radial-gradient(ellipse 50% 50%, transparent 89%, rgb(var(--shine) / .1) 96%, rgb(var(--shine) / .4)),
+    linear-gradient(119deg, rgb(var(--shine) / .28), transparent 18%, var(--reflection) 21%,
+      transparent 27% 72%, var(--reflection) 75%, transparent 76% 79%, var(--reflection) 80%,
+      transparent 86%, rgb(var(--shine) / .13));
+  border: 1px solid rgb(var(--shine) / .78);
+  box-shadow: inset 0 2px 3px #fffd, inset 0 -2px 6px rgb(var(--shine) / .42),
+    0 2px 4px rgb(var(--shade) / .26);
+}
+.ring-deck::after {
+  inset: 0 0 .8em;
+  border: 2px solid white;
+  mask-image: linear-gradient(115deg, white 11%, transparent 22% 35%, white 43%, transparent 51% 72%, white 87%, transparent 92%);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce) {
+  .ring-deck {
+    background: var(--deck);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.ring-deck i { top: 84%; background: var(--spark); }
+.ring-deck i:first-child { left: 24.5%; }
+.ring-deck i:last-child { right: 24.5%; }
+.ring-shadow {
+  position: absolute;
+  width: 39%;
+  height: 7%;
+  bottom: 14.75%;
+  left: 30.5%;
+  opacity: var(--contact, 1);
+  background: radial-gradient(ellipse, rgb(var(--shade) / .24), transparent 69%);
+  filter: blur(6px);
+}
+.ring-scene {
+  position: absolute;
+  inset: 12% 0 14%;
+  perspective: 137.5em;
+  perspective-origin: 50% var(--center);
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ring-scene:active { cursor: grabbing; }
+.ring-scene:focus-visible { outline: 3px solid var(--btn); outline-offset: -4px; border-radius: 18px; }
+.ring-orbit {
+  position: absolute;
+  top: var(--center);
+  left: 50%;
+  transform-style: preserve-3d;
+  /* Place the nearest card at z = 0 so its text stays at native resolution. */
+  transform: translateZ(calc(-1 * var(--radius) * cos(var(--tilt)))) rotateX(calc(-1 * var(--tilt))) rotateY(calc(-1 * var(--turn)));
+}
+.ring-orbit article {
+  --angle: calc(var(--slot) - var(--turn));
+  --depth: calc((1 - cos(var(--angle))) / 2);
+  position: absolute;
+  width: var(--width);
+  height: var(--height);
+  left: calc(var(--width) / -2);
+  top: calc(var(--height) / -2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 18px 40px -12px rgb(var(--shade) / .22), 0 3px 7px rgb(var(--shade) / .05);
+  padding: .625em;
+  border-radius: 1.375em;
+  /* Undo the orbital rotation locally, then angle each print towards the viewer. */
+  transform: rotateY(var(--slot)) translateZ(var(--radius)) rotateY(calc(-1 * var(--angle)))
+    rotateX(var(--tilt)) rotateY(calc(sin(var(--angle)) * var(--yaw))) scale(calc(1 - var(--depth) * var(--shrink)));
+  filter: blur(calc(var(--depth) * 2.25px));
+}
+.ring-orbit article[aria-hidden="true"] { cursor: pointer; }
+.ring-orbit article::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--paper);
+  opacity: calc(.78 * var(--depth));
+  pointer-events: none;
+}
+.ring-print {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: .8em;
+  border: 1px solid rgb(96 76 119 / .16);
+}
+.ring-copy { position: relative; padding: .875em .94em 0; }
+.ring-stamp {
+  position: absolute;
+  top: .82em;
+  right: .82em;
+  display: flex;
+  align-items: center;
+  transform: rotate(8deg);
+}
+.ring-stamp img { width: 2.7em; }
+.ring-stamp svg { width: 2.5em; margin-right: -.45em; opacity: .55; }
+.ring-copy h3 { font-size: 1.875em; line-height: 1.25; }
+.ring-copy p { color: var(--copy); line-height: 1.45; margin-top: .44em; max-width: 96%; }
+.ring-copy ul { display: flex; flex-wrap: wrap; gap: .375em; margin-top: .8em; }
+.ring-copy li {
+  background: var(--rail);
+  font-size: .83em;
+  font-weight: 550;
+  line-height: 1.45;
+  padding: .24em .72em;
+  border-radius: .5em;
+}
+.ring-links {
+  display: flex;
+  position: absolute;
+  left: 1.56em;
+  right: 1.56em;
+  bottom: 1.31em;
+  gap: .75em;
+}
+.ring-links .button {
+  min-height: 2.8em;
+  padding: 0 1.12em;
+  gap: .45em;
+  font-size: .96em;
+  border: 1px solid var(--line);
+  border-radius: .7em;
+  white-space: nowrap;
+}
+.ring-links .primary { border-color: transparent; }
+.ring-links .button:not(.primary, :hover) { background: transparent; }
+.ring-links svg { font-size: 1.2em; }
+.ring-tabs {
+  position: absolute;
+  inset: 90% 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: .56em;
+}
+.ring-tabs button {
+  padding: .55em 1.12em;
+  border-radius: 2em;
+  font-size: max(.98em, .875rem);
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.ring-tabs [aria-current="true"] { color: var(--ink); background: var(--rail); border-color: var(--rim); }
+.ring-tabs [aria-current="true"]::before { content: "✦"; color: var(--spark); margin-right: .45em; }
+@media (hover: hover) {
+  .ring-tabs button:hover { background: var(--lilac); color: var(--ink); }
+}
+
+@container (max-width: 1066px) {
+  .ring-sky {
+    --painting: min(100cqw, 580px);
+    height: min(57.29cqw, 300px);
+  }
+  [data-theme="light"] .ring-sky {
+    --stage-limit: 700px;
+    height: min(59.2cqw, 415px);
+    mask-image: linear-gradient(transparent, #0009 4%, black 10% 74%, transparent);
+  }
+  [data-theme="light"] .ring-stage { --extra-gap: clamp(42px, 42cqw - 114px, 148px); }
+  [data-theme="light"] .ring-stage::after { background-size: max(100%, 650px) 385px; }
+  :where([data-theme="dark"]) .home-ring::before,
+  :where([data-theme="dark"]) .home-ring::after { width: min(27%, 200px); top: 42px; }
+  .ring-stage {
+    font-size: 1rem;
+    --width: min(79cqw, 420px);
+    --height: calc(var(--width) * .625 + 232px);
+    --top: 130px;
+    --title-size: clamp(27px, 8cqw, 42px);
+    --sky-height: min(57.29cqw, 300px);
+    --extra-gap: calc(max(52px, var(--sky-height) * .6 + 44px - var(--top)) + var(--art-gap));
+    --radius: min(63cqw, 340px);
+    --tilt: 12deg;
+    --yaw: 16deg;
+    --shrink: .51;
+    --drag-factor: .72;
+    --center: calc(var(--top) - 113px + var(--height) / 2 - var(--radius) * sin(var(--tilt)));
+    height: calc(var(--extra-gap) + var(--top) + var(--height) + 157px);
+    overflow: clip;
+  }
+  /* Continue the cloud bank below the plate with the bottom of the painting. */
+  .ring-stage::after {
+    --sky-height: 320px;
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 44px;
+    height: 128px;
+    mask-image: linear-gradient(transparent, black 22% 72%, transparent);
+  }
+  .ring-stage h2 { padding-top: 54px; font-size: var(--title-size); gap: .35em; }
+  .ring-stage h2::before, .ring-stage h2::after { width: min(6cqw, 40px); }
+  .ring-scene { inset: 113px 0 115px; perspective: 1400px; }
+  .ring-deck { width: min(144%, 1000px); height: 26%; left: 50%; transform: translateX(-50%); top: auto; bottom: 129px; }
+  .ring-deck i { display: none; }
+  .ring-shadow { width: 86%; left: 7%; bottom: 134px; height: 5%; }
+  .ring-orbit article { padding: 8px; border-radius: 18px; }
+  .ring-copy { padding: 14px 10px 0; }
+  .ring-copy h3 { font-size: clamp(21px, 5.9cqw, 28px); }
+  .ring-orbit article:nth-child(2) h3 { font-size: clamp(18px, 5.15cqw, 27px); }
+  .ring-stamp { top: 10px; right: 10px; }
+  .ring-stamp img { width: 31px; }
+  .ring-stamp svg { width: 28px; }
+  .ring-copy p { font-size: 15px; max-width: none; margin-top: 11px; }
+  .ring-copy ul { margin-top: 12px; gap: 4px; }
+  .ring-copy li { font-size: 12px; padding: 4px 7px; }
+  .ring-copy li:nth-child(4) { display: none; }
+  .ring-links { left: 18px; right: 18px; gap: 8px; bottom: 18px; }
+  .ring-links .button { font-size: 14px; padding: 0 13px; min-height: 42px; }
+  .ring-tabs { inset: auto 0 27px; flex-wrap: wrap; max-width: 390px; margin: auto; gap: 3px; }
+  .ring-tabs button { padding: 8px 10px; font-size: 14px; }
+  .ring-tabs [aria-current="true"]::before { margin-right: 4px; }
+}
+@container (max-width: 530px) {
+  .ring-stamp svg { display: none; }
+  .ring-tabs { max-width: 354px; }
+  .ring-tabs button { padding-inline: 8px; font-size: 13px; }
+  .ring-links:has(a:nth-child(3)) { gap: 5px; }
+  .ring-links:has(a:nth-child(3)) .button { flex: auto; padding: 0 4px; }
+  .ring-links:has(a:nth-child(3)) svg { display: none; }
+}
+@container (max-width: 370px) {
+  .ring-stage { --width: 86cqw; }
+  .ring-tabs button { font-size: 12px; padding-inline: 6px; }
+  .ring-copy p, .ring-links .button { font-size: 14px; }
+  .ring-copy li { font-size: 11px; padding-inline: 5px; }
+}
+@container (max-width: 345px) {
+  .ring-links { left: 12px; right: 12px; }
+  .ring-links .button { font-size: 13px; }
+}
+
+/* Picture rail and miniature versions of the Designs arches. */
+.home-section {
+  width: min(1136px, 88%);
+  margin: clamp(48px, 6vw, 84px) auto 0;
+}
+.home-section header { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); }
+.home-section h2 { font-size: clamp(2rem, 3.15vw, 2.625rem); }
+.home-rule {
+  flex: 1;
+  position: relative;
+  height: 1px;
+  background: linear-gradient(to right, var(--cord), var(--line));
+}
+.home-rule::after {
+  content: "";
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  background: var(--spark);
+}
+[data-theme="light"] #fun .home-rule {
+  background: linear-gradient(to right, #ccb2dc, #e8ddf3);
+}
+[data-theme="light"] #fun .home-rule::after {
+  font-size: 10px;
+  background: #b291c9;
+}
+.home-wall {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 2.5rem auto 0;
+  background: radial-gradient(ellipse, rgb(193 152 223 / .12), transparent 70%);
+}
+.home-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0 3% auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cord) 9%, var(--gold), var(--cord) 91%, transparent);
+  box-shadow: 0 3px 6px rgb(var(--shade) / .06);
+  border-radius: 4px;
+}
+.home-wall li { --drop: 40px; position: relative; padding-top: var(--drop); }
+.home-wall li:nth-child(2) { --drop: 68px; }
+.home-wall li:nth-child(3) { --drop: 30px; }
+.home-wall li:nth-child(4) { --drop: 55px; }
+.home-wall li::before, .home-wall li::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.home-wall li::before {
+  top: 0;
+  width: 1.5px;
+  height: calc(var(--drop) + 10px);
+  background: var(--cord);
+}
+.home-wall li::after {
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(at 36% 30%, #fff9da, #d8a858 55%, #996533);
+  box-shadow: 0 2px 3px rgb(var(--shade) / .2);
+}
+.home-wall a {
+  display: grid;
+  justify-items: center;
+  width: min(88%, 190px);
+  margin: auto;
+  border-radius: 48% 48% 10px 10px / 35% 35% 10px 10px;
+  transition: transform .24s ease;
+}
+.home-frame {
+  width: 100%;
+  aspect-ratio: 780 / 984;
+  position: relative;
+  overflow: clip;
+  filter: drop-shadow(2px 7px 7px rgb(var(--shade) / .19));
+}
+.home-arch { position: absolute; inset: 0 0 auto; width: 100%; }
+.home-frame::before, .home-portrait {
+  position: absolute;
+  left: 5.6%;
+  top: 8.1%;
+  width: 88.1%;
+  height: 90.4%;
+  border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+}
+/* Fade the cut-off mobile navigation into the paper at the crown of the arch. */
+.home-frame::before { content: ""; background: #fff8ed; }
+.home-wall li:nth-child(2) .home-frame::before { background: #44322b; }
+.home-wall li:nth-child(4) .home-frame::before { background: #f8f7f3; }
+.home-portrait { object-fit: cover; mask-image: linear-gradient(transparent 10%, black 14%); }
+.home-plaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  margin-top: 12px;
+  padding: .28em .58em;
+  text-align: center;
+  font-size: clamp(.875rem, 1.2vw, 1rem);
+  font-weight: 600;
+  color: #553846;
+  background: linear-gradient(112deg, #efd5a8, #fff2d1 42%, #f4dab1 78%, #eacd9b);
+  box-shadow: inset 0 0 0 2px #fff4da91, 0 2px 0 #cda573, 0 4px 8px rgb(var(--shade) / .12);
+  border: 1px solid #d7ac70;
+  border-radius: 5px;
+}
+.home-plaque::before, .home-plaque::after {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #b58855;
+  box-shadow: 0 1px #fff9da;
+}
+[data-theme="dark"] .home-plaque { background: linear-gradient(112deg, #cfaa76, #ffe8b9, #dbb888); }
+.home-wall a:focus-visible { transform: translateY(-5px); }
+@media (hover: hover) { .home-wall a:hover { transform: translateY(-5px); } }
+
+.home-bio {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: 3%;
+  margin: 2.1rem 0 3rem;
+  color: var(--copy);
+}
+.home-bio img { width: min(100%, 374px); margin: auto; }
+.home-bio h3 { font-size: clamp(1.75rem, 2.5vw, 2.125rem); margin-bottom: 14px; }
+.home-bio dl > div {
+  display: grid;
+  grid-template-columns: clamp(105px, 11vw, 150px) 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1rem, 1.35vw, 1.1875rem);
+}
+.home-bio dt { font-weight: 600; color: var(--ink); }
+.home-actions { display: flex; gap: 15px; margin-top: 26px; }
+.home-actions .button { font-size: clamp(1rem, 1.35vw, 1.1875rem); padding: 12px 1.5em; }
+
+@media (max-width: 900px) {
+  .home-section { width: calc(100% - 2 * var(--side)); }
+  .home-plaque { font-size: .8125rem; gap: .32em; padding-inline: .4em; }
+}
+@media (max-width: 760px) {
+  .home-section { margin-top: 40px; }
+  .home-section h2 { font-size: 1.875rem; }
+  .home-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; row-gap: 32px; }
+  .home-wall li { --drop: 26px; }
+  .home-wall li:nth-child(2), .home-wall li:nth-child(4) { --drop: 40px; }
+  .home-wall li:nth-child(3) { --drop: 26px; }
+  .home-wall li:nth-child(n+3) { box-shadow: inset 0 2px var(--cord); }
+  .home-wall a { width: min(94%, 176px); }
+  .home-plaque { font-size: clamp(.75rem, 3.55vw, .95rem); }
+  .home-bio { grid-template-columns: 1fr; gap: 20px; max-width: 520px; margin: 1.5rem auto 2rem; }
+  .home-bio img { width: min(70%, 265px); }
+  .home-bio h3 { text-align: center; }
+  .home-bio dl > div { grid-template-columns: 6rem 1fr; }
+  .home-actions { justify-content: center; gap: 10px; }
+  .home-actions .button { padding-inline: 1.1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-wall a:is(:hover, :focus-visible) { transform: none; }
+}
+
+/* Night: side cards sit in a deep shadow so the front card stands out from the plate. */
+[data-theme="dark"] .ring-orbit article {
+  /* side cards: a deep dark shadow all around the card (outside only), so the front card pops */
+  border-color: rgb(201 174 252 / .18);
+  box-shadow: 0 0 0 1px rgb(4 2 12 / .5), 0 0 30px 8px rgb(5 2 14 / .8), 0 26px 44px -14px rgb(0 0 0 / .95);
+}
+[data-theme="dark"] .ring-orbit article[aria-hidden="false"] {
+  /* front card: no glow (owner removed the glaze), just a soft lift */
+  border-color: var(--line);
+  box-shadow: 0 28px 46px -16px rgb(0 0 0 / .85);
+}

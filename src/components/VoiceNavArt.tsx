@@ -11,7 +11,7 @@ const rows = [
 export function VoiceNavArt() {
   return (
     <div className="relative flex sm:aspect-[16/10] w-full flex-col justify-center gap-3 bg-lilac p-4 sm:p-6">
-      <div className="flex items-center gap-2.5 self-start rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 shadow-sm">
+      <div className="flex items-center gap-2.5 self-start rounded-2xl rounded-bl-sm bg-surface px-3.5 py-2 shadow-sm">
         <span className="grid size-7 place-items-center rounded-full shrink-0 bg-lilac text-sm text-btn">
           <MicIcon />
         </span>
@@ -22,7 +22,7 @@ export function VoiceNavArt() {
           <li
             key={row.name}
             data-pick={row.pick}
-            className="relative flex items-center justify-between gap-3 rounded-xl border border-line bg-white data-[pick=true]:border-btn px-3.5 py-2 text-sm"
+            className="relative flex items-center justify-between gap-3 rounded-xl border border-line bg-surface data-[pick=true]:border-btn px-3.5 py-2 text-sm"
           >
             <span className="font-medium">{row.name}</span>
             <span className="shrink-0 font-medium text-soft">{row.price}</span>

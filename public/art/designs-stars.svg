@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="4000" height="1000" viewBox="0 0 800 200">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#fff8c5"/>
+      <stop offset=".22" stop-color="#ffc161" stop-opacity=".34"/>
+      <stop offset=".58" stop-color="#ffbb6b" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#ffbb6b" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star" transform="scale(.66)">
+      <circle r="26" fill="url(#glow)"/>
+      <path fill="#eda94c" d="M0-12C1-3 2-2 9 0 2 1 1 3 0 12-1 3-2 1-9 0-2-2-1-3 0-12"/>
+      <path fill="#fffada" d="M0-8Q.5-.7 6 0 1 .6 0 8-.6 .6-6 0-.6-.7 0-8"/>
+    </g>
+    <g id="flecks" fill="#f9bf69">
+      <circle r="1"/><circle cx="12" cy="-7" r=".7"/>
+      <circle cx="28" cy="-4" r=".65"/>
+    </g>
+  </defs>
+  <use xlink:href="#star" transform="translate(56 86) scale(.72)"/>
+  <use xlink:href="#flecks" transform="translate(78 78) rotate(-15)"/>
+  <use xlink:href="#star" transform="translate(178 55) scale(.42)"/>
+  <use xlink:href="#star" transform="translate(235 107)"/>
+  <use xlink:href="#star" transform="translate(250 92) scale(.4)"/>
+  <use xlink:href="#flecks" transform="translate(261 114) rotate(20)"/>
+  <use xlink:href="#flecks" transform="translate(358 65) rotate(160)"/>
+  <use xlink:href="#star" transform="translate(434 146) scale(.55)"/>
+  <use xlink:href="#star" transform="translate(506 75) scale(.84)"/>
+  <use xlink:href="#flecks" transform="translate(519 61) rotate(-8)"/>
+  <use xlink:href="#star" transform="translate(632 99) scale(.36)"/>
+  <use xlink:href="#flecks" transform="translate(690 155) rotate(-10)"/>
+  <use xlink:href="#star" transform="translate(721 147) scale(.71)"/>
+  <use xlink:href="#star" transform="translate(744 56) scale(.46)"/>
+  <g fill="#f2b562">
+    <circle cx="48" cy="146" r=".75"/>
+    <circle cx="90" cy="51" r=".8"/>
+    <circle cx="194" cy="85" r=".8"/>
+    <circle cx="296" cy="106" r=".55"/>
+    <circle cx="365" cy="122" r=".85"/>
+    <circle cx="411" cy="51" r=".7"/>
+    <circle cx="452" cy="81" r="1"/>
+    <circle cx="552" cy="151" r=".9"/>
+    <circle cx="567" cy="121" r=".6"/>
+    <circle cx="613" cy="50" r=".85"/>
+    <circle cx="680" cy="83" r="1"/>
+    <circle cx="773" cy="97" r=".7"/>
+  </g>
+</svg>

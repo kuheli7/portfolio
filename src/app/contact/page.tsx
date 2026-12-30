@@ -1,5 +1,6 @@
 import { Contact } from "@/components/Contact";
 import { PageTitle } from "@/components/ui";
+import "./contact.css";
 
 export const metadata = { title: "Contact" };
 

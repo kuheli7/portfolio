@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ArtImage } from "./Theme";
 import { profile } from "@/data/profile";
 import { CopyEmail } from "./CopyEmail";
 import { ExternalIcon, FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
@@ -12,7 +12,7 @@ export function Contact() {
           I’m open to full-stack and SDE roles, and happy to talk about cloud, data or AI work.
           Email is the quickest way to reach me, and I’m glad to talk through timing.
         </p>
-        <Image src="/art/wave.webp" alt="A kitten waving hello" width={480} height={448} unoptimized loading="eager" />
+        <ArtImage src="/art/wave.webp" alt="A kitten waving hello" width={480} height={448} loading="eager" />
       </div>
       <div className="contact-list">
         <div className="card">

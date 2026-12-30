@@ -22,6 +22,19 @@ function Stroke({ children, ...props }: IconProps) {
   );
 }
 
+export function MoonIcon() {
+  return <Stroke><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z" /></Stroke>;
+}
+
+export function SunIcon() {
+  return (
+    <Stroke>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+    </Stroke>
+  );
+}
+
 export function GitHubIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" {...props}>
@@ -146,6 +159,15 @@ export function WorkIcon(props: IconProps) {
     <Stroke {...props}>
       <rect x="3" y="7.5" width="18" height="12.5" rx="2.8" />
       <path d="M8.8 7.5V6a2 2 0 0 1 2-2h2.4a2 2 0 0 1 2 2v1.5M3 12.5c5.6 2.7 12.4 2.7 18 0M12 13.5v1.6" />
+    </Stroke>
+  );
+}
+
+export function GameIcon() {
+  return (
+    <Stroke>
+      <path d="M7.2 5.8h9.6c2.1 0 3.4 1.6 3.9 4l1.3 6.4c.6 3-2.2 4.1-4.1 2l-2.5-2.8H8.6l-2.5 2.8c-1.9 2.1-4.7 1-4.1-2l1.3-6.4c.5-2.4 1.8-4 3.9-4Z" />
+      <path d="M6 10.6h4m-2-2v4m7.2-1h.1m2.2-2.3h.1" />
     </Stroke>
   );
 }

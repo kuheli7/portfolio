@@ -82,7 +82,7 @@ export function DemoVideo({ src, poster, width, height, label, preview }: Props)
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause demo" : "Play demo"}
-        className={`absolute right-3 bottom-3 grid size-11 place-items-center rounded-full border border-line bg-white text-xl text-soft shadow-sm hover:bg-lilac ${preview && playing ? "pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100" : ""}`}
+        className={`absolute right-3 bottom-3 grid size-11 place-items-center rounded-full border border-line bg-surface text-xl text-soft shadow-sm hover:bg-lilac ${preview && playing ? "pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100" : ""}`}
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
       </button>

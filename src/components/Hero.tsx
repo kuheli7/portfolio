@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ArtImage } from "@/components/Theme";
 import { profile } from "@/data/profile";
 import { Scene } from "./Scene";
 
@@ -9,8 +9,8 @@ export function Hero() {
       <Scene />
       <div className="intro">
         <div className="peek">
-          <Image src="/art/peek.webp" alt="" width={620} height={532} loading="eager" unoptimized />
-          <Image src="/art/peek-blink.webp" alt="" width={620} height={532} loading="eager" unoptimized />
+          <ArtImage src="/art/peek.webp" alt="" width={620} height={532} loading="eager" />
+          <ArtImage src="/art/peek-blink.webp" alt="" width={620} height={532} loading="eager" />
         </div>
         <div className="intro-copy">
           <p>Hi, I’m</p>

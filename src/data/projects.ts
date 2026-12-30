@@ -7,6 +7,7 @@ export type Media =
 
 export type CaseStudy = {
   slug: string;
+  stamp: string;
   name: string;
   kind: string;
   period: string;
@@ -33,6 +34,10 @@ export type CaseStudy = {
 
 export type SmallProject = {
   name: string;
+  stamp: string;
+  caption: string;
+  line: string;
+  categories: string[];
   kind?: string;
   summary: string;
   stack: string[];
@@ -54,8 +59,8 @@ export type DesignSite = {
   live: string;
   code: string;
   desktop: { src: string; width: number; height: number; alt?: string };
-  // A short looping scroll of the site (animated WebP, 720x450). The still `desktop` shot is the reduced-motion fallback.
-  scroll?: string;
+  portrait: string;
+  scroll: string;
   stack?: string[];
 };
 
@@ -64,6 +69,7 @@ const RENDER_NOTE = "Hosted on a free Render instance, so the first load can tak
 export const caseStudies: CaseStudy[] = [
   {
     slug: "costlens",
+    stamp: "costlens",
     name: "CostLens",
     kind: "Cloud · AWS cost analysis",
     period: "Oct 2026 – present",
@@ -125,6 +131,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "app-review-battlecard",
+    stamp: "battlecard",
     name: "App Review Battlecard",
     kind: "Data and AI · Apify Actor",
     period: "Nov 2026",
@@ -186,6 +193,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "voicenav",
+    stamp: "voicenav",
     name: "VoiceNav",
     kind: "Accessibility · Browser extension + local AI",
     period: "Oct 2026 – present",
@@ -239,6 +247,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "creditlens",
+    stamp: "creditlens",
     name: "CreditLens",
     kind: "Data and ML · Credit risk",
     period: "Sep 2026",
@@ -296,6 +305,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "policy-tree-editor",
+    stamp: "policy-tree",
     name: "Policy Tree Editor",
     kind: "Frontend · Visual editor",
     period: "Oct 2026",
@@ -352,6 +362,10 @@ export const caseStudies: CaseStudy[] = [
 export const smallProjects: SmallProject[] = [
   {
     name: "Huh",
+    stamp: "huh",
+    caption: "Anonymous classroom feedback",
+    categories: ["Web"],
+    line: "Let students signal confusion anonymously in class.",
     media: {
       kind: "video",
       src: "/media/huh.mp4",
@@ -368,6 +382,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "CampusHelp",
+    stamp: "campushelp",
+    caption: "Step-free campus walks",
+    categories: ["Web"],
+    line: "Match students for step-free walks to class.",
     media: {
       kind: "video",
       src: "/media/campushelp.mp4",
@@ -384,6 +402,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "SecondEar",
+    stamp: "secondear",
+    caption: "Scam detection",
+    categories: ["AI", "Web"],
+    line: "Check suspicious messages, screenshots and calls for scams.",
     kind: "Hackathon build · PromptWars × Quad",
     summary:
       "A calm second opinion for someone a scammer is pushing right now. Paste the message, share a screenshot or voice note, or let it listen to a call on speaker: it gives a plain verdict, the words to end the call and what the scammer will ask for next. Offline rules answer first and set a safety floor, so a tricked model can never call an OTP request safe. It works in English and five Indian languages.",
@@ -401,6 +423,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "Model Switch Verdict",
+    stamp: "model-switch",
+    caption: "AI model comparison",
+    categories: ["AI"],
+    line: "Test whether a cheaper AI model is safe to use.",
     media: { kind: "image", src: "/art/quill.webp", width: 760, height: 268, alt: "" },
     kind: "Open source · Team of 2",
     summary:
@@ -410,6 +436,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "Sketch-to-Play",
+    stamp: "sketch-to-play",
+    caption: "Paper sketches into games",
+    categories: ["Games", "AI"],
+    line: "Turn a hand-drawn level into a browser game.",
     media: {
       kind: "video",
       src: "/media/sketch-to-play.mp4",
@@ -429,6 +459,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "HubSpot Deals ETL",
+    stamp: "hubspot-etl",
+    caption: "CRM data pipeline",
+    categories: ["Data"],
+    line: "Sync HubSpot deals to PostgreSQL and resume after failures.",
     media: { kind: "image", src: "/art/books.webp", width: 420, height: 744, alt: "" },
     kind: "Backend · Data pipeline",
     summary:
@@ -438,6 +472,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "Sales Pulse",
+    stamp: "sales-pulse",
+    caption: "Sales dashboard",
+    categories: ["Data", "Web"],
+    line: "Explore sales trends and compare year-over-year results.",
     media: {
       kind: "video",
       src: "/media/sales-pulse.mp4",
@@ -455,6 +493,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "DSA Revision Tracker",
+    stamp: "dsa",
+    caption: "Daily coding practice",
+    categories: ["Web"],
+    line: "Track daily practice and revisit solved problems.",
     media: { kind: "image", src: "/art/read.webp", width: 480, height: 512, alt: "" },
     kind: "Full stack",
     summary: "Tracks daily DSA practice, revision progress and solved problems, with a Node.js and MongoDB backend.",
@@ -466,6 +508,10 @@ export const smallProjects: SmallProject[] = [
   },
   {
     name: "MindCare",
+    stamp: "mindcare",
+    caption: "Student well-being",
+    categories: ["Web"],
+    line: "Help students check in on their mental well-being.",
     kind: "Team project · Full stack",
     summary:
       "A mental well-being platform for students, with assessments for stress, anxiety, depression, burnout and sleep, and separate student and admin views. I worked on the assessment flows, JWT authentication with bcrypt-hashed passwords, and the REST APIs.",
@@ -492,6 +538,7 @@ export const designSites: DesignSite[] = [
     live: "https://gulab-and-co-sweet.vercel.app",
     code: "https://github.com/kuheli7/Gulab-and-Co",
     desktop: { src: "/media/gulab-desktop.webp", width: 1200, height: 633 },
+    portrait: "/media/gulab-portrait.webp",
     scroll: "/media/gulab-scroll.webp",
   },
   {
@@ -502,6 +549,7 @@ export const designSites: DesignSite[] = [
     live: "https://sip-and-sage-cafe.vercel.app",
     code: "https://github.com/kuheli7/sip-and-sage-cafe",
     desktop: { src: "/media/sip-desktop.webp", width: 1200, height: 750 },
+    portrait: "/media/sip-portrait.webp",
     scroll: "/media/sip-scroll.webp",
   },
   {
@@ -512,6 +560,7 @@ export const designSites: DesignSite[] = [
     live: "https://brew-and-bounce.vercel.app",
     code: "https://github.com/kuheli7/brew-and-bounce",
     desktop: { src: "/media/brew-desktop.webp", width: 1200, height: 750 },
+    portrait: "/media/brew-portrait.webp",
     scroll: "/media/brew-scroll.webp",
   },
   {
@@ -523,6 +572,8 @@ export const designSites: DesignSite[] = [
     stack: ["HTML", "CSS", "JavaScript"],
     code: "https://github.com/kuheli7/terac-studio-merch",
     live: "https://terac-studio-merch.vercel.app",
+    portrait: "/media/terac-portrait.webp",
+    scroll: "/media/terac-scroll.webp",
     desktop: {
       src: "/media/terac-merch.webp",
       width: 1200,

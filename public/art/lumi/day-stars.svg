@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 710 330" fill="#fff0b4">
+  <defs>
+    <path id="glint" d="M0-5Q.6-.6 4 0Q.6.6 0 5Q-.6.6-4 0Q-.6-.6 0-5"/>
+    <radialGradient id="glow">
+      <stop stop-color="#ffe18f" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffda7e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="655" cy="49" r="36" fill="url(#glow)"/>
+  <path d="M655 31A17 17 0 1 0 672 55A15 15 0 0 1 655 31Z"/>
+  <use xlink:href="#glint" x="74" y="58"/>
+  <use xlink:href="#glint" x="50" y="160"/>
+  <use xlink:href="#glint" x="65" y="274"/>
+  <use xlink:href="#glint" x="331" y="81"/>
+  <use xlink:href="#glint" x="330" y="148"/>
+  <use xlink:href="#glint" x="315" y="302"/>
+  <use xlink:href="#glint" x="433" y="26"/>
+  <use xlink:href="#glint" x="648" y="244"/>
+  <use xlink:href="#glint" x="381" y="309"/>
+  <path d="M16 21h1M38 75h1M53 112h1M90 9h1M107 46h1M149 67h1M185 31h1M241 37h1M268 56h1M298 41h1M329 10h1M363 28h1M423 35h1M555 46h1M598 16h1M619 31h1M689 61h1M678 123h1M651 161h1M685 186h1M40 210h1M78 224h1M91 172h1M121 265h1M146 297h1M264 271h1M292 231h1M334 202h1M348 222h1M354 277h1M539 312h1M617 211h1M686 276h1" stroke="#fff0d7" stroke-linecap="round" stroke-width="1.65"/>
+</svg>

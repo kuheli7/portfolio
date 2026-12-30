@@ -1,0 +1,65 @@
+.qr-card .tl { left: 5px; top: 5px; }
+.qr-card .tr { right: 5px; top: 5px; scale: -1 1; }
+.qr-card .bl { left: 5px; bottom: 5px; scale: 1 -1; }
+.qr-card .br { right: 5px; bottom: 5px; scale: -1; }
+[data-theme="dark"] .qr { --foil: #ffda87; --letter: #291f49f2; }
+.qr {
+  --foil: #b57928;
+  --letter: #fffaf6f5;
+  width: min(440px, 100vw - 28px);
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--foil);
+  border-radius: 23px;
+  color: var(--soft);
+  background: var(--letter);
+  box-shadow: 0 18px 64px #22133740;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 450;
+}
+.qr::backdrop {
+  background: #291a455c;
+  backdrop-filter: blur(4px);
+}
+body:has(.qr[open]) { overflow: hidden; }
+.qr-card {
+  position: relative;
+  padding: 24px 16px 34px;
+}
+.qr-card > img:not(.qr-tile) {
+  position: absolute;
+  width: 36px;
+  margin: 3px;
+  height: auto;
+  pointer-events: none;
+}
+.qr-stars { width: 116px; color: var(--foil); margin: 0 auto 8px; }
+.qr h2 { font-size: clamp(1.125rem, 5.75vw, 1.625rem); }
+.qr-tile {
+  width: min(100%, clamp(180px, 100dvh - 260px, 315px));
+  height: auto;
+  margin: 21px auto 14px;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--gold), 0 6px 20px #42225914;
+}
+.qr-card p { font-size: clamp(.875rem, 4vw, .9375rem); }
+#qr-description { user-select: all; }
+.qr-actions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.qr-actions .button { min-width: 84px; }
+.qr-actions .primary { min-width: 134px; }
+.qr-card .qr-error { margin-top: 8px; }
+.qr-actions svg { font-size: 1.15em; }
+@media (prefers-reduced-motion: no-preference) {
+  .qr[open], .qr[open]::backdrop { animation: qr-fade .22s ease-out; }
+  @keyframes qr-fade { from { opacity: 0; } }
+}
+@media (max-height: 480px) {
+  .qr-card { padding-block: 16px; }
+  .qr-stars { display: none; }
+  .qr h2 { font-size: 1.125rem; }
+  .qr-tile { width: min(100%, clamp(145px, 100dvh - 180px, 270px)); margin-block: 10px; }
+  .qr-actions { margin-top: 8px; }
+}

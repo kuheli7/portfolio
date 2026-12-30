@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 1650" preserveAspectRatio="none" fill="none">
+  <!-- These two paths follow the painted stardust, in the same coordinates as the sky. -->
+  <defs>
+    <path id="dust" d="M249 548 C260 388 284 320 363 242 C417 189 496 155 568 132 Q710 98 809 125 M2065 130 Q2110 115 2153 110 C2248 137 2366 124 2434 202 C2500 274 2537 457 2535 609"/>
+    <linearGradient id="honey">
+      <stop stop-color="#f8b851" stop-opacity="0"/>
+      <stop offset=".05" stop-color="#e8a443"/>
+      <stop offset=".15" stop-color="#dda044"/>
+      <stop offset=".25" stop-color="#e7a74b" stop-opacity="0"/>
+      <stop offset=".71" stop-color="#e7a74b" stop-opacity="0"/>
+      <stop offset=".81" stop-color="#d69940"/>
+      <stop offset=".96" stop-color="#ecae4d"/>
+      <stop offset="1" stop-color="#f8b851" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fffbe4"/>
+      <stop offset=".27" stop-color="#ffe7a3" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffc971" stop-opacity="0"/>
+    </radialGradient>
+    <path id="glint" d="M0-16 Q1-2 10 0 Q1 1 0 16 Q-1 1-10 0 Q-1-2 0-16Z" fill="#fffde4" stroke="#f5c165" stroke-width="1.15"/>
+  </defs>
+  <g fill="url(#light)">
+    <ellipse transform="translate(345 260) rotate(-47)" rx="76" ry="16" opacity=".74"/>
+    <ellipse transform="translate(397 211) rotate(-38)" rx="59" ry="9" opacity=".51"/>
+    <circle cx="363" cy="242" r="27"/>
+    <circle cx="568" cy="132" r="24"/>
+    <circle cx="2153" cy="110" r="24"/>
+  </g>
+  <g stroke-linecap="round" stroke="url(#honey)">
+    <use href="#dust" stroke-width="6" opacity=".55" stroke-dasharray=".3 19 .5 12 .2 15 .2 10 .1 22"/>
+    <use href="#dust" stroke-width="3.2" opacity=".52" stroke-dasharray=".3 28 .1 18 .4 15 .2 31" transform="translate(-5 -7)"/>
+    <use href="#dust" stroke-width="2.4" opacity=".44" stroke-dasharray=".2 16 .4 11 .5 24 .4 19" transform="translate(9 4)"/>
+    <path d="M300 319 Q327 274 363 242 Q400 205 450 179" stroke="#fffde7" stroke-width="3" stroke-dasharray=".3 9 .1 7 .5 13 .2 6"/>
+  </g>
+  <g opacity=".85">
+    <use href="#glint" transform="translate(363 242) rotate(-12)"/>
+    <use href="#glint" transform="translate(568 132) scale(1.13)"/>
+    <use href="#glint" transform="translate(2153 110)"/>
+    <use href="#glint" transform="translate(2349 151) scale(.55)"/>
+  </g>
+</svg>

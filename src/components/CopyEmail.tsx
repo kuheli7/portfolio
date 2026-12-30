@@ -34,7 +34,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
       </button>
       <div
         role="status"
-        className={`pointer-events-none fixed bottom-24 lg:bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-line bg-white py-2.5 pr-5 pl-3 text-left shadow-md transition-opacity duration-300 ${
+        className={`pointer-events-none fixed bottom-24 lg:bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-line bg-surface py-2.5 pr-5 pl-3 text-left shadow-md transition-opacity duration-300 ${
           status === "idle" ? "opacity-0" : "opacity-100"
         }`}
       >

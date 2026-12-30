@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <!-- The middle of each edge stretches. The four corners stay square. -->
+  <g fill="none" stroke="#cda664" stroke-width="1">
+    <path d="M22 5.5H58A16.5 16.5 0 0 0 74.5 22V58A16.5 16.5 0 0 0 58 74.5H22A16.5 16.5 0 0 0 5.5 58V22A16.5 16.5 0 0 0 22 5.5Z"/>
+    <path d="M25 9.5H55A18 18 0 0 0 70.5 25V55A18 18 0 0 0 55 70.5H25A18 18 0 0 0 9.5 55V25A18 18 0 0 0 25 9.5Z"/>
+  </g>
+  <path id="star" d="M12 7Q12.6 11.4 17 12Q12.6 12.6 12 17Q11.4 12.6 7 12Q11.4 11.4 12 7Z"
+    fill="#ffe7a4" stroke="#bc934b" stroke-linejoin="round"/>
+  <use href="#star" x="56"/>
+  <use href="#star" y="56"/>
+  <use href="#star" x="56" y="56"/>
+</svg>

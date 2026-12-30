@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { artPath, useTheme } from "./Theme";
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { ChevronIcon, PauseIcon, PlayIcon } from "./icons";
 import { useReducedMotion } from "./useReducedMotion";
@@ -15,8 +16,8 @@ const scenes = [
 
 const upright = "(max-width: 560px) and (max-aspect-ratio: 3/4)";
 const phoneScenes = [...scenes, ["wisteria", "Wisteria tree"]] as const;
-const filmScenes = new Set<SceneName>(["lake", "garden", "library"]);
-const shine = { lake: "bubbles", garden: "petals", library: "mist", wisteria: "bubbles" } as const;
+const starry = ["starry", "Starry sky"] as const;
+const shine = { starry: "mist", lake: "bubbles", garden: "petals", library: "mist", wisteria: "bubbles" } as const;
 
 function subscribeToOrientation(update: () => void) {
   const media = window.matchMedia(upright);
@@ -69,18 +70,21 @@ function SceneFilm({ image, name, enabled, visible }: {
 }
 
 export function Scene() {
-  const [index, setIndex] = useState(0);
+  const theme = useTheme();
+  const [selection, setSelection] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const still = reduced || paused;
   const portrait = useSyncExternalStore(subscribeToOrientation, () => window.matchMedia(upright).matches, () => false);
-  const order = portrait ? phoneScenes : scenes;
-  const current = index < order.length ? index : 0;
+  const dayScenes = portrait ? phoneScenes : scenes;
+  const order = theme === "dark" ? [starry, ...dayScenes] : dayScenes;
+  const current = Math.max(0, order.findIndex(([name]) => name === selection));
   const [name, title] = order[current];
-  const [wide] = scenes[current] ?? scenes[0];
-  const filmed = !portrait && filmScenes.has(wide);
+  const file = name === "starry" ? (portrait ? "night-a-phone" : "night-a-ultrawide") :
+    (portrait ? "phone-" + name : name);
+  const src = theme && artPath(`/art/${file}.webp`, theme);
+  const film = theme === "light" && !portrait && name !== "starry" && name !== "wisteria" ? name : null;
   const image = useRef<HTMLImageElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(false);
@@ -88,7 +92,7 @@ export function Scene() {
   const active = enabled && visible;
 
   function step(direction: number) {
-    setIndex((current + direction + order.length) % order.length);
+    setSelection(order[(current + direction + order.length) % order.length][0]);
   }
 
   useEffect(() => {
@@ -116,40 +120,18 @@ export function Scene() {
     const layer = stage.current;
     if (!active || !layer?.parentElement) return;
     return paintingShine(layer.parentElement, layer, shine[name]);
-  }, [active, name, portrait]);
-
-  useEffect(() => {
-    const picture = image.current;
-    const surface = canvas.current;
-    if (!active || !picture || !surface) return;
-    let cancelled = false;
-    let dispose: (() => void) | undefined;
-    async function start() {
-      const layer = await import("./living").catch(() => null);
-      if (!cancelled && surface && picture?.naturalWidth) dispose = layer?.living(surface, picture, wide);
-    }
-    if (picture.complete) start();
-    else picture.addEventListener("load", start, { once: true });
-    return () => {
-      cancelled = true;
-      picture.removeEventListener("load", start);
-      dispose?.();
-    };
-  }, [active, wide, portrait, filmed]);
+  }, [active, name, portrait, theme]);
 
   return (
     <>
-      <div className="scene" data-scene={name} data-paused={still} aria-hidden="true">
-        {/* Let the browser choose before hydration. Other paintings load only on selection. */}
-        <picture key={name}>
-          <source media={upright} srcSet={`/art/phone-${name}.webp`} width={612} height={1088} />
-          <Image ref={image} src={`/art/${wide}.webp`} alt="" width={1536} height={1024}
+      <div className="scene" data-scene={name} data-paused={still} data-initial={!theme} aria-hidden="true">
+        {src && (
+          <Image key={src} ref={image} src={src} alt="" width={portrait ? 612 : name === "starry" ? 2752 : 1536} height={portrait ? 1088 : 1024}
             loading="eager" fetchPriority="high" unoptimized />
-        </picture>
-        {filmed && !reduced && (
-          <SceneFilm key={`film-${wide}`} image={image} name={wide} enabled={enabled} visible={visible} />
         )}
-        {!portrait && !filmed && <canvas ref={canvas} width={1536} height={1024} />}
+        {film && !reduced && (
+          <SceneFilm key={film} image={image} name={film} enabled={enabled} visible={visible} />
+        )}
       </div>
       <div className="scene-shine" ref={stage} aria-hidden="true" />
       <div className="scene-controls">
@@ -157,7 +139,9 @@ export function Scene() {
           <button aria-label="Previous scene" onClick={() => step(-1)}>
             <ChevronIcon className="rotate-180" />
           </button>
-          <span aria-live="polite" aria-atomic="true">{title}</span>
+          <span aria-live="polite" aria-atomic="true">{theme ? title : (
+            <><span className="night-option">Lilac lake</span><span className="day-option">Starry sky</span></>
+          )}</span>
           <button aria-label="Next scene" onClick={() => step(1)}>
             <ChevronIcon />
           </button>
